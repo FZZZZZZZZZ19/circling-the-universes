@@ -1,358 +1,545 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>完整时间线 · YTG</title>
+<title>故事时间轴 · Circling the universe</title>
 <style>
-:root{
-  --bg:#0b0e14; --panel:#121722; --panel2:#0f141d; --line:#232c3b;
-  --text:#dbe3f0; --dim:#8b98ad; --accent:#6ea8fe; --gold:#e0b25a;
-  --src:#5fd39a; --author:#c79bff; --infer:#7fb7ff; --todo:#e08a6a;
-}
+:root{color-scheme:dark;--night:#0a1120;--ink:#dae4f3;--muted:#9eafca;--line:#283951;--gold:#f5cf90;--blue:#95d5ec;--serif:"Songti SC","SimSun",serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);
-  font:16px/1.75 -apple-system,"Noto Sans CJK SC","Source Han Sans SC","PingFang SC",sans-serif;}
-a{color:var(--accent)}
-header{padding:48px 24px 24px;max-width:1180px;margin:0 auto}
-h1{font-size:30px;letter-spacing:.02em;margin:0 0 6px}
-.sub{color:var(--dim);font-size:14px;letter-spacing:.08em}
-.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;
-  border:1px solid var(--line);color:var(--dim);background:#0d121b;white-space:nowrap}
-.tag.src{color:var(--src);border-color:#2b5a45}
-.tag.author{color:var(--author);border-color:#4b3a6b}
-.tag.infer{color:var(--infer);border-color:#2f4a72}
-.tag.todo{color:var(--todo);border-color:#6b3f33}
-.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;
-  max-width:1180px;margin:0 auto;padding:0 24px 80px}
-nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;
-  padding:24px 0;border-right:1px solid var(--line)}
-nav .nav-title{font-size:12px;letter-spacing:.18em;color:var(--dim);margin:0 0 12px}
-nav a{display:block;padding:5px 12px 5px 0;color:var(--dim);text-decoration:none;font-size:14px;
-  border-left:2px solid transparent}
-nav a.lv3{padding-left:14px;font-size:13px;opacity:.8}
-nav .nav-group{margin-bottom:10px;padding-left:12px}
-nav a.lv2{font-weight:600;color:#b9c6d8}
-nav a:hover,nav a.on{color:var(--text);border-left-color:var(--accent)}
-main{min-width:0}
-section{padding-top:8px;margin-bottom:8px}
-h2{font-size:22px;margin:44px 0 14px;padding-top:18px;border-top:1px solid var(--line)}
-h2 .sec-no{color:var(--gold);margin-right:2px;font-size:15px}
-h3{font-size:18px;margin:30px 0 10px;color:#c8d6ea}
-h4{font-size:15px;margin:22px 0 8px;color:var(--dim);letter-spacing:.08em}
-p{margin:10px 0;color:#c3cede}
-blockquote{margin:14px 0;padding:12px 16px;background:var(--panel2);
-  border-left:3px solid var(--gold);border-radius:0 6px 6px 0;color:#aeb9c9;font-size:14px}
-ul{margin:10px 0;padding-left:22px;color:#c3cede}
-li{margin:5px 0}
-code{background:#1a2230;padding:1px 5px;border-radius:4px;font-size:13px;color:#9fd0ff}
-.table-wrap{overflow-x:auto;margin:16px 0 26px;border:1px solid var(--line);border-radius:10px}
-table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px;background:var(--panel)}
-th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
-th{background:#151c29;color:#a9b8cc;font-weight:600;font-size:13px;letter-spacing:.04em;position:sticky;top:0}
-tbody tr:hover{background:#141b27}
-tbody tr:last-child td{border-bottom:none}
-td:first-child{color:#eaf1fb;font-weight:600;min-width:120px}
-td:last-child{color:#b9c6d8}
-.result{position:fixed;right:18px;bottom:18px;background:#1a2230;border:1px solid var(--line);
-  color:var(--dim);font-size:12px;padding:6px 10px;border-radius:999px;opacity:0;transition:.2s}
-.result.show{opacity:1}
-@media (max-width:860px){
-  .wrap{display:block;padding:0 14px 60px}
-  nav{position:static;border-right:none;border-bottom:1px solid var(--line);
-    max-height:none;display:flex;gap:6px;overflow-x:auto;padding:10px 0}
-  nav .nav-title{display:none}
-  nav a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent;padding:6px 10px}
-  nav a.lv3{display:none}
-  header{padding:34px 16px 10px}
-  h1{font-size:24px}
-  table{min-width:620px;font-size:13px}
-  th,td{padding:9px 10px}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/1.9 "Microsoft YaHei","PingFang SC",sans-serif;overflow-wrap:anywhere}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover,summary:hover{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header{position:relative;isolation:isolate;background:linear-gradient(105deg,#101a32,#112842 72%,#10192b);border-bottom:1px solid var(--line);overflow:hidden}
+.hero,.layout{max-width:1210px;margin:auto;padding-inline:36px}
+.hero{position:relative;padding-block:49px 45px}
+svg{position:absolute;width:680px;right:-30px;top:50%;transform:translateY(-50%);z-index:-1}
+.brand{color:var(--gold);font:italic 21px Georgia,serif;letter-spacing:.045em}
+h1,h2,h3{font-family:var(--serif);line-height:1.4;color:#f6f6fc}
+h1{font-size:clamp(36px,4vw,54px);margin:8px 0;letter-spacing:.09em}
+.hero p{margin:0;color:#bbcce2}
+.jump{display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:23px;font-size:15px}
+.jump a:first-child{color:var(--gold)}
+.layout{display:grid;grid-template-columns:275px minmax(0,1fr);gap:clamp(30px,5vw,78px)}
+aside{position:sticky;align-self:start;top:0;padding:26px 17px 20px 0;max-height:100dvh}
+nav{overflow:auto;max-height:calc(100dvh - 175px);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+summary{color:var(--gold);cursor:pointer;padding:8px 0}
+input{font:inherit;color:var(--ink);background:#121f35;border:1px solid #354966;border-radius:6px;padding:7px 12px;width:100%;font-size:15px}
+input::placeholder{color:var(--muted)}
+nav a{display:block;color:var(--muted);text-decoration:none;border-left:2px solid var(--line);padding:6px 0 6px 12px;font-size:14px;line-height:1.55}
+nav .h2{margin-top:7px;color:var(--ink)}
+nav .h3{padding-left:21px}
+nav .h4{padding-left:33px;font-size:13px}
+nav a.on{background:linear-gradient(90deg,#f5cf9017,transparent);border-color:var(--gold);color:var(--gold)}
+main{min-width:0;padding-bottom:35vh}
+section{display:flow-root}
+h2,h3,h4{scroll-margin-top:22px}
+h2{margin:46px 0 22px;font-size:29px}
+h3{font-size:24px;margin:38px 0 18px}
+h4{color:var(--gold);margin:26px 0 14px}
+h3+p:has(>a:only-child){margin:-10px 0 16px;font-size:14px}
+article{position:relative;padding:17px 0 23px 32px;margin-left:7px;border-left:1px solid #435069}
+article:before{content:"";position:absolute;left:-5px;top:29px;width:7px;height:7px;background:var(--night);border:1px solid var(--gold);border-radius:50%;box-shadow:0 0 0 5px var(--night)}
+article:hover:before{background:var(--gold);box-shadow:0 0 10px #ffd69c85}
+article+article:after{content:"";position:absolute;left:32px;right:0;top:0;border-top:1px solid #1e2b41}
+.meta{color:var(--muted);font-size:14px;margin-bottom:5px}
+.meta b{font-size:17px;color:var(--gold);margin-right:12px}
+.meta a{color:inherit}
+.outcome{color:var(--blue);margin-top:8px;font-size:15px}
+.outcome:before{content:"↳";margin-right:8px}
+blockquote,pre{margin:16px 0;padding:12px 18px;background:#111e32;border-left:2px solid #446886;font-size:15px;color:#bbcae1;white-space:normal}
+blockquote p{margin:0}
+.tag{color:#aec5f1;font-size:.9em}
+#status{font-size:14px;color:var(--gold);display:block}
+#status:not(:empty){padding:8px 0}
+#toplink{position:fixed;right:14px;bottom:14px;background:#172740;border:1px solid #364c67;text-decoration:none;border-radius:50%;height:42px;width:42px;text-align:center;font-size:21px}
+[hidden]{display:none!important}
+@media(max-width:900px){
+.layout{display:block}
+.hero,.layout{padding-inline:22px}
+.hero{padding-block:34px}
+svg{width:520px;right:-145px;opacity:.68}
+aside{padding:10px 0 0;background:var(--night);z-index:2;max-height:68dvh;border-bottom:1px solid var(--line)}
+nav{max-height:calc(68dvh - 130px)}
+h2,h3,h4{scroll-margin-top:130px}
+h2{font-size:24px;margin-top:30px}
+h3{font-size:21px}
+article{padding-left:20px}
+article+article:after{left:20px}
 }
-@media (max-width:720px){
-  .table-wrap{border:none;overflow:visible}
-  table,tbody,tr,td{display:block;min-width:0;width:100%}
-  thead{display:none}
-  table{background:transparent}
-  tbody tr{background:var(--panel);border:1px solid var(--line);border-radius:10px;
-    margin:0 0 12px;padding:10px 14px}
-  tbody tr:hover{background:var(--panel)}
-  td{border:none;padding:6px 0;font-size:14px}
-  td:first-child{font-size:15px;color:#eaf1fb;padding-top:0}
-  td[data-label]::before{content:attr(data-label);display:block;
-    font-size:11px;letter-spacing:.12em;color:var(--gold);margin-bottom:2px}
-  td:first-child::before{content:none}
-  td:last-child{color:#b9c6d8}
+@media(max-width:620px){
+svg{width:390px;top:45px;right:-145px;opacity:.52}
+.hero p{font-size:14px}
+.brand{font-size:17px}
+.jump{font-size:14px;gap:10px 18px}
+.meta b{display:block}
 }
 @media print{
-  nav,.search{display:none} body{background:#fff;color:#111}
-  .wrap{display:block} table{min-width:0} th{position:static}
+aside,svg,.jump,#toplink{display:none}
+.layout{display:block}
+body,header,blockquote,pre{background:white}
+body *{color:black!important}
+article{break-inside:avoid}
+main{padding:0}
 }
 </style>
 </head>
-<body>
-<header>
-  <h1>完整时间线：原初诞生 → 第一因决战</h1>
-  <div class="sub">每一个篇章都写清：什么时间 · 发生了什么 · 世界被推到哪一步</div>
-  <div class="legend">
-    <span class="tag src">原文</span>
-    <span class="tag author">作者口径</span>
-    <span class="tag infer">推演</span>
-    <span class="tag todo">待确认</span>
-  </div>
-</header>
-<div class="wrap">
-  <nav>
-    <div class="nav-title">目录</div>
-    <div class="nav-group"><a class="lv2" href="#一-前宇宙-无-有">一、前宇宙：无 → 有</a></div><div class="nav-group"><a class="lv2" href="#二-第一世纪-普瑞赛斯与超天才计划">二、第一世纪：普瑞赛斯与超天才计划</a></div><div class="nav-group"><a class="lv2" href="#三-46-个世纪-神圣规划与五罪人">三、46 个世纪：神圣规划与五罪人</a></div><div class="nav-group"><a class="lv2" href="#四-第-46-世纪-五人的时间线">四、第 46 世纪：五人的时间线</a><a class="lv3" href="#4-1-出生与成长">4.1 出生与成长</a><a class="lv3" href="#4-2-第一部-33550336-内部-逐章时间线">4.2 第一部：33550336 内部（逐章时间线）</a><a class="lv3" href="#4-3-第二部-创生系列-逐章时间线">4.3 第二部：创生系列（逐章时间线）</a><a class="lv3" href="#4-4-第三部-终末系列-逐章时间线">4.4 第三部：终末系列（逐章时间线）</a><a class="lv3" href="#4-5-终末之后-外传与后日谈">4.5 终末之后：外传与后日谈</a></div><div class="nav-group"><a class="lv2" href="#五-第一因决战-终末二十九-内部四幕">五、第一因决战（终末二十九）内部四幕</a></div><div class="nav-group"><a class="lv2" href="#六-拟态系列-第一因决战之后-正传第四部">六、拟态系列：第一因决战之后（正传第四部）</a><a class="lv3" href="#6-1-拟态一-弥之城-主线">6.1 拟态一《弥之城》（主线）</a><a class="lv3" href="#6-2-拟态二-秩序篇-主线">6.2 拟态二《秩序篇》（主线）</a><a class="lv3" href="#6-3-日常篇-无编号-不推进主线">6.3 日常篇（无编号，不推进主线）</a><a class="lv3" href="#6-4-未写-拟态三">6.4 未写：拟态三</a></div><div class="nav-group"><a class="lv2" href="#七-术语状态表">七、术语状态表</a></div><div class="nav-group"><a class="lv2" href="#八-待确认清单">八、待确认清单</a></div>
-    
-  </nav>
-  <main>
-    <blockquote>读法：每个篇章必须回答三件事——<strong>发生在什么时间点、发生了什么、世界因此变成什么样</strong>。<br>只写篇章名不算时间线；篇章名只作出处索引。<br>标注：<strong><span class="tag src">原文</span></strong> 有正文依据；<strong><span class="tag infer">推演</span></strong> 按现有设定补的合理衔接；<strong><span class="tag todo">待确认</span></strong> 原文不足或术语未定义。<br>绝对年份原文没有给，全部用「第几世纪 / 相对事件」定位，不编年数。</blockquote>
-<section id="一-前宇宙-无-有">
-<h2><span class="sec-no">一</span>、前宇宙：无 → 有</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>#</th><th>事件</th><th>依据</th></tr></thead><tbody>
-<tr class="tl-row"><td data-label="#">1</td><td data-label="事件">宇宙最初是<strong>量子态</strong>；平衡失调后倒向「有」，「有」与「无」分离</td><td data-label="依据"><span class="tag src">原文</span> 群星篇的答案</td></tr>
-<tr class="tl-row"><td data-label="#">2</td><td data-label="事件"><strong>原初存在</strong>从「无」中诞生，是「有」的第一因</td><td data-label="依据"><span class="tag src">原文</span></td></tr>
-<tr class="tl-row"><td data-label="#">3</td><td data-label="事件">原初造出宇宙骨架，埋下<strong>五大权柄</strong>：生命、死亡、时间、空间、理</td><td data-label="依据"><span class="tag src">原文</span></td></tr>
-<tr class="tl-row"><td data-label="#">4</td><td data-label="事件">原初开出<strong>三大原初境界</strong>：<strong>花之界</strong>（第一朵花）、<strong>理想之国</strong>（没有梦）、<strong>天堂</strong>（第一批灵魂）</td><td data-label="依据"><span class="tag src">原文</span> 神格篇三处</td></tr>
-<tr class="tl-row"><td data-label="#">5</td><td data-label="事件">原初的终极问题：<strong>「吾为何诞生于虚无」</strong>（第一因）</td><td data-label="依据"><span class="tag src">原文</span></td></tr>
-<tr class="tl-row"><td data-label="#">6</td><td data-label="事件">祂时日不多：热寂之前想不出第一因，下一次大爆炸不会再发生</td><td data-label="依据"><span class="tag src">原文</span></td></tr>
-</tbody></table></div>
+<body id="top">
+<header><div class="hero">
+<svg viewBox="0 0 680 400" aria-hidden="true">
+<defs>
+<radialGradient id="glow"><stop stop-color="#ffd39a" stop-opacity=".9"/><stop offset=".45" stop-color="#f8bf72" stop-opacity=".4"/><stop offset="1" stop-color="#4278a6" stop-opacity="0"/></radialGradient>
+<linearGradient id="planet" x2=".78" y2=".94"><stop stop-color="#ffe2ad"/><stop offset=".045" stop-color="#8597aa"/><stop offset=".25" stop-color="#233957"/><stop offset=".9" stop-color="#0a1223"/></linearGradient>
+<pattern id="stars" width="199" height="139" patternUnits="userSpaceOnUse"><path fill="#dde9f9" opacity=".65" d="M41 31h2v2h-2zM95 56h1v1h-1zM17 120h1v1h-1zM143 115h2v2h-2zM186 24h1v1h-1zM118 15h1v1h-1zM15 74h1v1h-1zM161 89h1v1h-1z"/></pattern>
+</defs>
+<rect width="680" height="400" fill="url(#stars)"/>
+<g transform="translate(383 199) rotate(-19)">
+<circle cx="-35" cy="-46" r="174" fill="url(#glow)"/>
+<g fill="none" stroke="#8daac9" stroke-width=".8">
+<circle r="122" stroke-dasharray="2 6"/><circle r="158" opacity=".45"/>
+<ellipse rx="326" ry="76" opacity=".55"/><ellipse rx="236" ry="51" stroke="#f0cd97"/>
+</g>
+<circle r="91" fill="url(#planet)"/>
+<path d="M-236 0a236 51 0 0 0 472 0" fill="none" stroke="#f0cd97"/>
+<circle cx="-177" cy="34" r="6" fill="#f7cf97"/><circle cx="225" cy="-55" r="4" fill="#c3e5ff"/>
+<path d="M-34 -109l2 16 16 2-16 2-2 16-2-16-16-2 16-2z" fill="#fff6d3"/>
+</g></svg>
+<div class="brand" lang="en">Circling the universe</div>
+<h1>故事时间轴</h1>
+<p>原初诞生至拟态十一《造与篇》 · 含剧透</p>
+<div class="jump"><a href="#6-3-拟态三-弥城首战">从《秩序篇》接着读</a><a href="#6-11-拟态十一-造与篇">最新主线</a><a href="#6-12-日常篇与路过的归途">日常与支线</a></div>
+</div></header>
+<div class="layout">
+<aside>
+<input id="query" type="search" placeholder="搜索人物、篇章或事件" aria-label="搜索时间轴">
+<output id="status" aria-live="polite"></output>
+<details open><summary>篇章目录</summary><nav><a class="h2" href="#一-前宇宙-无-有">一、前宇宙：无 → 有</a>
+<a class="h2" href="#二-第一世纪-普瑞赛斯与超天才计划">二、第一世纪：普瑞赛斯与超天才计划</a>
+<a class="h2" href="#三-46-个世纪-神圣规划与五罪人">三、46 个世纪：神圣规划与五罪人</a>
+<a class="h2" href="#四-第-46-世纪-五人的时间线">四、第 46 世纪：五人的时间线</a>
+<a class="h3" href="#4-1-出生与成长">4.1 出生与成长</a>
+<a class="h3" href="#4-2-第一部-33550336-内部-逐章时间线">4.2 第一部：33550336 内部</a>
+<a class="h3" href="#4-3-第二部-创生系列-逐章时间线">4.3 第二部：创生系列</a>
+<a class="h3" href="#4-4-第三部-终末系列-逐章时间线">4.4 第三部：终末系列</a>
+<a class="h4" href="#A-期-连环危机-终末一-十六">A 期·连环危机</a>
+<a class="h4" href="#B-期-五年空白-终末十七-二十">B 期·五年空白</a>
+<a class="h4" href="#C-期-第一因-终末二十一-二十九">C 期·第一因</a>
+<a class="h3" href="#4-5-终末之后-外传与后日谈">4.5 终末之后：外传与后日谈</a>
+<a class="h2" href="#五-第一因决战-终末二十九-内部四幕">五、第一因决战内部四幕</a>
+<a class="h2" href="#六-拟态系列-第一因决战之后-正传第四部">六、拟态系列：第一因决战之后</a>
+<a class="h3" href="#6-1-拟态一-弥之城-主线">6.1 拟态一《弥之城》</a>
+<a class="h3" href="#6-2-拟态二-秩序篇-主线">6.2 拟态二《秩序篇》</a>
+<a class="h3" href="#6-3-拟态三-弥城首战">6.3 拟态三《弥城首战》</a>
+<a class="h3" href="#6-4-拟态四-永夜之帷">6.4 拟态四《永夜之帷》</a>
+<a class="h3" href="#6-5-拟态五-物种之火">6.5 拟态五《物种之火》</a>
+<a class="h3" href="#6-6-拟态六-厄瑞玻斯">6.6 拟态六《厄瑞玻斯》</a>
+<a class="h3" href="#6-7-拟态七-厄洛斯">6.7 拟态七《厄洛斯》</a>
+<a class="h3" href="#6-8-拟态八-多元宇宙">6.8 拟态八《多元宇宙》</a>
+<a class="h3" href="#6-9-拟态九-黎曼差篇">6.9 拟态九《黎曼差篇》</a>
+<a class="h3" href="#6-10-拟态十-始末篇">6.10 拟态十《始末篇》</a>
+<a class="h3" href="#6-11-拟态十一-造与篇">6.11 拟态十一《造与篇》</a>
+<a class="h3" href="#6-12-日常篇与路过的归途">6.12 日常篇与路过的归途</a>
+<a class="h3" href="#6-13-齿轮花-AU">6.13 齿轮花 AU</a>
+<a class="h2" href="#七-术语状态表">七、术语状态表</a>
+<a class="h2" href="#八-待确认清单">八、待确认清单</a></nav></details>
+</aside>
+<main><section>
+<h2 id="一-前宇宙-无-有">一、前宇宙：无 → 有</h2>
+<article><div class="meta"><b>01</b> <span class="tag">原文</span> 群星篇的答案</div><div>宇宙最初是<strong>量子态</strong>；平衡失调后倒向「有」，「有」与「无」分离</div></article>
+<article><div class="meta"><b>02</b> <span class="tag">原文</span></div><div><strong>原初存在</strong>从「无」中诞生，是「有」的第一因</div></article>
+<article><div class="meta"><b>03</b> <span class="tag">原文</span></div><div>原初造出宇宙骨架，埋下<strong>五大权柄</strong>：生命、死亡、时间、空间、理</div></article>
+<article><div class="meta"><b>04</b> <span class="tag">原文</span> 神格篇三处</div><div>原初开出<strong>三大原初境界</strong>：<strong>花之界</strong>（第一朵花）、<strong>理想之国</strong>（没有梦）、<strong>天堂</strong>（第一批灵魂）</div></article>
+<article><div class="meta"><b>05</b> <span class="tag">原文</span></div><div>原初的终极问题：<strong>「吾为何诞生于虚无」</strong>（第一因）</div></article>
+<article><div class="meta"><b>06</b> <span class="tag">原文</span></div><div>祂时日不多：热寂之前想不出第一因，下一次大爆炸不会再发生</div></article>
 </section>
-<section id="二-第一世纪-普瑞赛斯与超天才计划">
-<h2><span class="sec-no">二</span>、第一世纪：普瑞赛斯与超天才计划</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>#</th><th>事件</th><th>依据</th></tr></thead><tbody>
-<tr class="tl-row"><td data-label="#">7</td><td data-label="事件">第一世纪，一对<strong>院士父母</strong>提供生殖细胞；<strong>超天才计划</strong>启动</td><td data-label="依据"><span class="tag src">原文</span> 神祇篇·逆时</td></tr>
-<tr class="tl-row"><td data-label="#">8</td><td data-label="事件"><strong>普瑞拉斯被制造出来</strong>——实验品、被设计的天才；安排成普瑞赛斯的哥哥</td><td data-label="依据"><span class="tag src">原文</span></td></tr>
-<tr class="tl-row"><td data-label="#">9</td><td data-label="事件">普瑞赛斯资质平平；哥哥天才；父母说「你好好活着就行」「交给你哥」</td><td data-label="依据"><span class="tag src">原文</span> 偏缘幻梦/天堂岛</td></tr>
-<tr class="tl-row"><td data-label="#">10</td><td data-label="事件">组织压榨普瑞拉斯：留学期间反复取走可再生器官；<strong>三十岁变异期</strong>前榨干价值；脑控芯片植入</td><td data-label="依据"><span class="tag src">原文</span> 环宇宙篇/神祇篇</td></tr>
-<tr class="tl-row"><td data-label="#">11</td><td data-label="事件">航天城草地，普瑞拉斯表白；普瑞赛斯拒绝：「我不喜欢你」「你毁了我的一生」</td><td data-label="依据"><span class="tag src">原文</span></td></tr>
-<tr class="tl-row"><td data-label="#">12</td><td data-label="事件">太空站事故：普瑞拉斯触碰<strong>不明物质</strong>，第三意识提前激活、破坏脑控；死前用她的名字写下<strong>「未完待续，prss」</strong></td><td data-label="依据"><span class="tag src">原文</span></td></tr>
-<tr class="tl-row"><td data-label="#">13</td><td data-label="事件">组织掉包遗体：父母哭着看的是假遗体，葬礼烧的也是假的；<strong>真遗体在核心区域</strong></td><td data-label="依据"><span class="tag src">原文</span> 环宇宙篇</td></tr>
-<tr class="tl-row"><td data-label="#">14</td><td data-label="事件">普瑞赛斯偷走不明物质样本；父母抑郁而死；她上孤岛，开始推导</td><td data-label="依据"><span class="tag src">原文</span></td></tr>
-<tr class="tl-row"><td data-label="#">15</td><td data-label="事件">她发明<strong>力量诞生公式</strong>与「物质—愿望体系」；创造终末意识、宇宙意识、基源、世纪长廊、万界如是大殿</td><td data-label="依据"><span class="tag src">原文</span></td></tr>
-<tr class="tl-row"><td data-label="#">16</td><td data-label="事件">她设计<strong>世纪轮回</strong>（46 个世纪），想收集正愿望复活哥哥；<strong>失败</strong>——愿望太重，物质承载不住</td><td data-label="依据"><span class="tag src">原文</span></td></tr>
-<tr class="tl-row"><td data-label="#">17</td><td data-label="事件">她被平胜故意放进核心区域测试第三意识；重伤离开，<strong>离哥哥的遗体只有一道舱门而不知道</strong></td><td data-label="依据"><span class="tag src">原文</span> 环宇宙篇</td></tr>
-</tbody></table></div>
+<section>
+<h2 id="二-第一世纪-普瑞赛斯与超天才计划">二、第一世纪：普瑞赛斯与超天才计划</h2>
+<article><div class="meta"><b>07</b> <span class="tag">原文</span> 神祇篇·逆时</div><div>第一世纪，一对<strong>院士父母</strong>提供生殖细胞；<strong>超天才计划</strong>启动</div></article>
+<article><div class="meta"><b>08</b> <span class="tag">原文</span></div><div><strong>普瑞拉斯被制造出来</strong>——实验品、被设计的天才；安排成普瑞赛斯的哥哥</div></article>
+<article><div class="meta"><b>09</b> <span class="tag">原文</span> 偏缘幻梦/天堂岛</div><div>普瑞赛斯资质平平；哥哥天才；父母说「你好好活着就行」「交给你哥」</div></article>
+<article><div class="meta"><b>10</b> <span class="tag">原文</span> 环宇宙篇/神祇篇</div><div>组织压榨普瑞拉斯：留学期间反复取走可再生器官；<strong>三十岁变异期</strong>前榨干价值；脑控芯片植入</div></article>
+<article><div class="meta"><b>11</b> <span class="tag">原文</span></div><div>航天城草地，普瑞拉斯表白；普瑞赛斯拒绝：「我不喜欢你」「你毁了我的一生」</div></article>
+<article><div class="meta"><b>12</b> <span class="tag">原文</span></div><div>太空站事故：普瑞拉斯触碰<strong>不明物质</strong>，第三意识提前激活、破坏脑控；死前用她的名字写下<strong>「未完待续，prss」</strong></div></article>
+<article><div class="meta"><b>13</b> <span class="tag">原文</span> 环宇宙篇</div><div>组织掉包遗体：父母哭着看的是假遗体，葬礼烧的也是假的；<strong>真遗体在核心区域</strong></div></article>
+<article><div class="meta"><b>14</b> <span class="tag">原文</span></div><div>普瑞赛斯偷走不明物质样本；父母抑郁而死；她上孤岛，开始推导</div></article>
+<article><div class="meta"><b>15</b> <span class="tag">原文</span></div><div>她发明<strong>力量诞生公式</strong>与「物质—愿望体系」；创造终末意识、宇宙意识、基源、世纪长廊、万界如是大殿</div></article>
+<article><div class="meta"><b>16</b> <span class="tag">原文</span></div><div>她设计<strong>世纪轮回</strong>（46 个世纪），想收集正愿望复活哥哥；<strong>失败</strong>——愿望太重，物质承载不住</div></article>
+<article><div class="meta"><b>17</b> <span class="tag">原文</span> 环宇宙篇</div><div>她被平胜故意放进核心区域测试第三意识；重伤离开，<strong>离哥哥的遗体只有一道舱门而不知道</strong></div></article>
 </section>
-<section id="三-46-个世纪-神圣规划与五罪人">
-<h2><span class="sec-no">三</span>、46 个世纪：神圣规划与五罪人</h2>
+<section>
+<h2 id="三-46-个世纪-神圣规划与五罪人">三、46 个世纪：神圣规划与五罪人</h2>
 <p>每个世纪的基本循环：</p>
-<p>``<code> 宇宙意识诞生 → 终末意识吞噬 → 热寂逼近 → 世纪结束 → 下一个环宇宙 </code>``</p>
-<div class="table-wrap"><table>
-<thead><tr><th>#</th><th>事件</th><th>依据</th></tr></thead><tbody>
-<tr class="tl-row"><td data-label="#">18</td><td data-label="事件">原初把五大权柄分离出去，交给<strong>五个罪人</strong>代理，用 46 个世纪收集「所有可能的答案」</td><td data-label="依据"><span class="tag src">原文</span> 神祇篇；「五罪人计划」是<span class="tag infer">推演</span>的概括名</td></tr>
-<tr class="tl-row"><td data-label="#">19</td><td data-label="事件"><strong>启明 / 逆时</strong>（时间，第一世纪）——战场雇佣兵；被镌刻成<strong>时间基底</strong></td><td data-label="依据"><span class="tag src">原文</span></td></tr>
-<tr class="tl-row"><td data-label="#">20</td><td data-label="事件"><strong>嗜生</strong>（生命，第十世纪）——中二病女孩；被固定为<strong>生命基底</strong></td><td data-label="依据"><span class="tag src">原文</span></td></tr>
-<tr class="tl-row"><td data-label="#">21</td><td data-label="事件"><strong>裂空</strong>（空间，第二十一世纪）——魔法小队的光头苦力；成为<strong>空间基底</strong></td><td data-label="依据"><span class="tag src">原文</span></td></tr>
-<tr class="tl-row"><td data-label="#">22</td><td data-label="事件"><strong>亵死</strong>（死亡）——霓虹城市里的女孩；<strong>世纪待确认</strong></td><td data-label="依据"><span class="tag src todo">原文/待确认</span></td></tr>
-<tr class="tl-row"><td data-label="#">23</td><td data-label="事件"><strong>悖理</strong>（理，第四十二世纪）——研究所少年天才；发现自己只是「成功的失败者」</td><td data-label="依据"><span class="tag src">原文</span></td></tr>
-<tr class="tl-row"><td data-label="#">24</td><td data-label="事件">原初的实验：不是选「谁赢」，是收集「所有人怎么选」；五罪人都是<strong>候选者兼失败者</strong></td><td data-label="依据"><span class="tag src">原文</span></td></tr>
-<tr class="tl-row"><td data-label="#">25</td><td data-label="事件"><strong>群星计划</strong>：原初在小梅六岁时切走她的一部分，养成「群星」，作为「全员量子态」的答案候选</td><td data-label="依据"><span class="tag src author">原文/作者口径</span></td></tr>
-<tr class="tl-row"><td data-label="#">26</td><td data-label="事件"><strong>墟空计划</strong>：原初通过<strong>群星</strong>操控<strong>虚空域</strong>，在第三部分执行——用她当钥匙，把热寂/虚空域推到环宇宙面前</td><td data-label="依据">[作者口径 2026-11-20]</td></tr>
-</tbody></table></div>
+<pre><code>宇宙意识诞生 → 终末意识吞噬 → 热寂逼近 → 世纪结束 → 下一个环宇宙
+</code></pre>
+<article><div class="meta"><b>18</b> <span class="tag">原文</span> 神祇篇；「五罪人计划」是<span class="tag">推演</span>的概括名</div><div>原初把五大权柄分离出去，交给<strong>五个罪人</strong>代理，用 46 个世纪收集「所有可能的答案」</div></article>
+<article><div class="meta"><b>19</b> <span class="tag">原文</span></div><div><strong>启明 / 逆时</strong>（时间，第一世纪）——战场雇佣兵；被镌刻成<strong>时间基底</strong></div></article>
+<article><div class="meta"><b>20</b> <span class="tag">原文</span></div><div><strong>嗜生</strong>（生命，第十世纪）——中二病女孩；被固定为<strong>生命基底</strong></div></article>
+<article><div class="meta"><b>21</b> <span class="tag">原文</span></div><div><strong>裂空</strong>（空间，第二十一世纪）——魔法小队的光头苦力；成为<strong>空间基底</strong></div></article>
+<article><div class="meta"><b>22</b> <span class="tag">原文/待确认</span></div><div><strong>亵死</strong>（死亡）——霓虹城市里的女孩；<strong>世纪待确认</strong></div></article>
+<article><div class="meta"><b>23</b> <span class="tag">原文</span></div><div><strong>悖理</strong>（理，第四十二世纪）——研究所少年天才；发现自己只是「成功的失败者」</div></article>
+<article><div class="meta"><b>24</b> <span class="tag">原文</span></div><div>原初的实验：不是选「谁赢」，是收集「所有人怎么选」；五罪人都是<strong>候选者兼失败者</strong></div></article>
+<article><div class="meta"><b>25</b> <span class="tag">原文/作者口径</span></div><div><strong>群星计划</strong>：原初在小梅六岁时切走她的一部分，养成「群星」，作为「全员量子态」的答案候选</div></article>
+<article><div class="meta"><b>26</b> <span class="tag">作者口径 2026-11-20</span></div><div><strong>墟空计划</strong>：原初通过<strong>群星</strong>操控<strong>虚空域</strong>，在第三部分执行——用她当钥匙，把热寂/虚空域推到环宇宙面前</div></article>
 </section>
-<section id="四-第-46-世纪-五人的时间线">
-<h2><span class="sec-no">四</span>、第 46 世纪：五人的时间线</h2>
+<section>
+<h2 id="四-第-46-世纪-五人的时间线">四、第 46 世纪：五人的时间线</h2>
+</section>
+<section>
 <h3 id="4-1-出生与成长">4.1 出生与成长</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>人物</th><th>时间点</th><th>事件</th></tr></thead><tbody>
-<tr class="tl-row"><td data-label="人物">小惠</td><td data-label="时间点">出生</td><td data-label="事件">红魔村；同日爷爷奶奶为再封印空间魔神牺牲</td></tr>
-<tr class="tl-row"><td data-label="人物">和真</td><td data-label="时间点">原世界</td><td data-label="事件">父母离异、高一辍学、为救女孩被货车撞死</td></tr>
-<tr class="tl-row"><td data-label="人物">和真</td><td data-label="时间点">5 岁</td><td data-label="事件">转生，被小惠在后山捡回家</td></tr>
-<tr class="tl-row"><td data-label="人物">小惠</td><td data-label="时间点">6 岁</td><td data-label="事件">遇柳青，拜师学爆炎</td></tr>
-<tr class="tl-row"><td data-label="人物">小惠</td><td data-label="时间点">9 岁</td><td data-label="事件">柳青离去，留下「白洞隧冰、爱丽丝」遗言</td></tr>
-<tr class="tl-row"><td data-label="人物">小梅</td><td data-label="时间点">6 岁</td><td data-label="事件">被原初从背后切走一部分（后来的「群星」）</td></tr>
-<tr class="tl-row"><td data-label="人物">小梅</td><td data-label="时间点">早期</td><td data-label="事件">壳组织老四；程序轮转创生持有者</td></tr>
-<tr class="tl-row"><td data-label="人物">爱丽丝</td><td data-label="时间点">早年</td><td data-label="事件">公国公主；宫廷教育；后离开王宫</td></tr>
-<tr class="tl-row"><td data-label="人物">爱丽丝</td><td data-label="时间点">某时</td><td data-label="事件">被封入白洞隧冰（约二十年）</td></tr>
-<tr class="tl-row"><td data-label="人物">哲问</td><td data-label="时间点">早年</td><td data-label="事件">007 宇宙创世神；社恐；纸箱里弹吉他</td></tr>
-<tr class="tl-row"><td data-label="人物">小惠/和真</td><td data-label="时间点">18 岁</td><td data-label="事件">考入银河大学</td></tr>
-<tr class="tl-row"><td data-label="人物">小惠</td><td data-label="时间点">大二</td><td data-label="事件">炸开神之境，获「崩坏神」神格；和真赴开拓域</td></tr>
-</tbody></table></div>
+<article><div class="meta"><b>小惠</b> 出生</div><div>红魔村；同日爷爷奶奶为再封印空间魔神牺牲</div></article>
+<article><div class="meta"><b>和真</b> 原世界</div><div>父母离异、高一辍学、为救女孩被货车撞死</div></article>
+<article><div class="meta"><b>和真</b> 5 岁</div><div>转生，被小惠在后山捡回家</div></article>
+<article><div class="meta"><b>小惠</b> 6 岁</div><div>遇柳青，拜师学爆炎</div></article>
+<article><div class="meta"><b>小惠</b> 9 岁</div><div>柳青离去，留下「白洞隧冰、爱丽丝」遗言</div></article>
+<article><div class="meta"><b>小梅</b> 6 岁</div><div>被原初从背后切走一部分（后来的「群星」）</div></article>
+<article><div class="meta"><b>小梅</b> 早期</div><div>壳组织老四；程序轮转创生持有者</div></article>
+<article><div class="meta"><b>爱丽丝</b> 早年</div><div>公国公主；宫廷教育；后离开王宫</div></article>
+<article><div class="meta"><b>爱丽丝</b> 某时</div><div>被封入白洞隧冰（约二十年）</div></article>
+<article><div class="meta"><b>哲问</b> 早年</div><div>007 宇宙创世神；社恐；纸箱里弹吉他</div></article>
+<article><div class="meta"><b>小惠/和真</b> 18 岁</div><div>考入银河大学</div></article>
+<article><div class="meta"><b>小惠</b> 大二</div><div>炸开神之境，获「崩坏神」神格；和真赴开拓域</div></article>
+</section>
+<section>
 <h3 id="4-2-第一部-33550336-内部-逐章时间线">4.2 第一部：33550336 内部（逐章时间线）</h3>
-<blockquote>这一段的「时间」是故事内时间，不是出版顺序。每章都写清三件事：发生在什么时候、发生了什么、世界被推到哪一步。</blockquote>
-<div class="table-wrap"><table>
-<thead><tr><th>篇章</th><th>故事内时间</th><th>事件内容</th><th>世界推进（前 → 后）</th></tr></thead><tbody>
-<tr class="tl-row"><td data-label="篇章"><strong>始源篇</strong></td><td data-label="故事内时间">小惠出生 → 约 22 岁（5 岁遇和真，6 岁拜柳青，9 岁柳青离村，18 岁高考，之后白树之界 3 年＋开拓域 3 年）</td><td data-label="事件内容">小惠出生当日，爷爷奶奶以命重封空间魔神；5 岁在后山捡到转生的和真；9 岁柳青自曝是魔神善念，留下珠子与「去救一个名叫爱丽丝的女孩」的纸条后离去。18 岁考入银河大学，阿库娅入伙；小惠炸开神之境登崩坏神，和真秘密受开拓神格，两人各自离队三年。归来后唐糖任命小惠为 YTG 队长，五人归位。</td><td data-label="世界推进（前 → 后）">从「红魔村的孤儿」到 <strong>YTG 五人成军</strong>：基地定在西城区公寓，小惠掌白树之界与量子之海，和真掌开拓域星轨；柳青的遗言成为全系列第一根引线。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>帝皇战争篇</strong></td><td data-label="故事内时间">始源篇之后不久；YTG 5→7 人</td><td data-label="事件内容">树王造星体 AI「智识」后闭关，数千年后帝皇病毒侵入；智识反而驯服病毒，要让全宇宙机械「醒过来」。唐糖召集 YTG，四分十七秒同时爆破十三节点。花塔承认后门是自己开的，树王出关摸头说「名字很好听。妈妈很喜欢」。长乐以欢愉之神入队任副队长。</td><td data-label="世界推进（前 → 后）">帝皇病毒清除；<strong>YTG 七人编制</strong>与汇报关系确立；花塔从「工具」变成「女儿」，为后来持剑埋线。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>空间魔神篇</strong></td><td data-label="故事内时间">帝皇战争之后；小惠约 21 岁（原文「等了整整十二年」与「柳青拖住九年」口径不一）</td><td data-label="事件内容">唐糖交绝密档案：空间魔神本体藏在红魔村后山下的四维夹层，柳青善念即将被本体吸收，请求小惠把二者一同歼灭。全队入四维虚空，柳青把魔神拉入实数维度，小惠以二十二层压缩爆炎贯穿二者。柳青只留一片烧焦布角，上有一个「可」字；纸条坐标在魔神三维化后显现。</td><td data-label="世界推进（前 → 后）">空间魔神本体死、<strong>柳青死</strong>；爱丽丝的坐标解锁，YTG 下一任务确定——第一部由「守家」转向「远征」。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>白洞隧冰篇</strong></td><td data-label="故事内时间">空间魔神之后立刻；爱丽丝已被封「二十年」</td><td data-label="事件内容">小惠以二十三层爆炎融化绝对零度，救出冰中的爱丽丝。爱丽丝是柳青首徒、公国公主，因柳青失控被冰封，在冰中登白洞之神；她读到纸条背面「师傅没有忘记她」，回公国婉拒王位、保留公主与外交权限，全票通过后入队。</td><td data-label="世界推进（前 → 后）">爱丽丝入队，<strong>YTG 八人成型</strong>；公国与 YTG 结盟，柳青遗愿闭环。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>精灵乡篇</strong></td><td data-label="故事内时间">白洞隧冰之后；年份未明确</td><td data-label="事件内容">精灵族以「智慧之罪」逮捕树王；小惠持令牌与爱丽丝入精灵乡，神力被结界压制。法庭辩论后行「以武裁定」，小惠以木法杖对始祖精灵赛丽艾，用自创极缩爆炎烧焦其额发。赛丽艾认输、释放树王，赠爆炎原初法杖「裁断」，三代师徒相认。</td><td data-label="世界推进（前 → 后）">树王恢复自由与权限；小惠获<strong>裁断</strong>；赛丽艾卸枷出山、后接管魔法师协会，精灵族法典开始改革。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>不死谷篇</strong></td><td data-label="故事内时间">精灵乡之后、树王恢复权限后；未明确</td><td data-label="事件内容">树王送情报：贪饕封印外围生出暴食、欺骗、停滞三眷属。YTG 分三路清剿；和真在欺骗幻象中直面「不配发光」的过去，觉醒星轨光矛；长乐借幻象与亡母告别，用花塔的红心 A 撕开欺骗核心。</td><td data-label="世界推进（前 → 后）">贪饕封印加固；<strong>和真完成自我认同</strong>、长乐放下母仇；花塔与长乐关系确立。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>公国绑架事件</strong></td><td data-label="故事内时间">不死谷之后；当年（年终考核列在其后）</td><td data-label="事件内容">亚尔林国王与塞琳王后在边境被劫持；爱丽丝率队救援，用白洞神力逐层引流空间干扰场，凌破天、万叶无声制敌。货舱中救出父母；返程列车上母女二十年来首次坦诚对话。</td><td data-label="世界推进（前 → 后）">公国王室正式认可 YTG；<strong>爱丽丝与父母和解</strong>，公国成为队伍后方。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>年终考核</strong></td><td data-label="故事内时间">当年年底；公国绑架之后、魔法帝篇之前</td><td data-label="事件内容">唐糖逐一考核八人：小惠 S+、长乐/和真/花塔 A+、万叶 S、凌破天/爱丽丝 S-、阿库娅 A。她点出小惠「没把情绪炸掉」、和真「贯穿了不配发光的自己」；凌破天的家人首次被队内知道。</td><td data-label="世界推进（前 → 后）">队伍年度评级与分工固定；<strong>唐糖「家长」地位确立</strong>；凌破天家庭线进入队伍视野。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>魔法帝篇</strong></td><td data-label="故事内时间">小惠 23 岁生日；年终考核之后</td><td data-label="事件内容">生日当天铭苑（第一代魔法帝）残魂附身小惠、困住全队；凌月阳以时间权柄回溯二十三年前，揭示弘元将铭苑残魂注入婴儿小惠、祖父母同日封魔神而死。小惠说服铭苑自我封印；后日谈中弘元现身归还历史，小惠与赛丽艾打平。</td><td data-label="世界推进（前 → 后）">铭苑残魂封印、<strong>弘元归史</strong>；魔法师协会废除帝位、改长老会集体领导；小惠身世公开。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>星神阁取剑篇</strong></td><td data-label="故事内时间">魔法帝篇之后、寰宇蝗灾篇之前的休整期（年份未明确）</td><td data-label="事件内容">唐糖派 YTG 取「寰宇创世之剑」；两道关卡是全盛唐糖残影（樱花残）与凌月阳残影。小惠以共振偏移樱花残、以同谐「协商」时间，连过两关取剑。剑上刻「此剑可改万物之法，不可改人心之向」。</td><td data-label="世界推进（前 → 后）">创世之剑现世入库；<strong>唐糖全盛战力被确认</strong>；为花塔成为持剑者埋下同源伏笔。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>寰宇蝗灾篇</strong></td><td data-label="故事内时间">星神阁返程后立即；未明确</td><td data-label="事件内容">终末级蝗灾「塔利兹」在宇宙边缘爆发，诸神联盟首轮阻击失败。YTG 突入虫王核心，创世之剑依次拒绝小惠、万叶、阿库娅、凌破天、长乐、爱丽丝，最终选择花塔。七人护卫，花塔改写增殖法则为「自我终结」，塔利兹被从存在层面抹除；其善念残渣「小塔」由爱丽丝收容。</td><td data-label="世界推进（前 → 后）">塔利兹消失、被吞星系复原；<strong>花塔升为法则级战力与创世之剑持有者</strong>；爱丽丝获繁育法则共生者。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>黄金树篇</strong>（原上/下合并）</td><td data-label="故事内时间">蝗灾之后；开篇「夏末」；小芙已自立门户并失踪</td><td data-label="事件内容">小芙小队在香格里拉失踪，YTG 签生死状，和真三天严格跃迁铺星轨入界。连败莫特尔、满月女王、蒙格特、艾德勒、黄金树半人马；为取圣裁之火闯巨人乡伐姆亚兹勒、雪山遇岚山得开门/拜泪、天空城斩吞法则的龙王。域中败玛莲妮亚，全队被法则击穿入「进修」，小惠见拉达、知其前世为泉，救出维立与小芙。回白树两月后白树因母树枯萎而凋零，YTG 持光明水晶焚尽黄金树。</td><td data-label="世界推进（前 → 后）"><strong>黄金树宇宙终结</strong>、黄金乡移民白树；拉达系神明退场；凌月阳公开彼之界身份，YTG 转入跨宇宙备战。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>黄金树后日谈</strong></td><td data-label="故事内时间">黄金树燃烧后数周至数月（托蕾娜/小芙段为补叙）</td><td data-label="事件内容">唐糖主持黄金乡移民安置；蒙格特找回同父异母弟奥尔，满月女王获子女名字符文。拉达、玛莲妮亚、白莲妮娅转生为银河高中学生，住南城区；拉达遗言揭示泉折枝、他守树的约定；托蕾娜入职魔法师协会，小芙出师后单刷深渊、组建冒险小队。</td><td data-label="世界推进（前 → 后）">黄金遗民并入白树宇宙；<strong>拉达三人以凡人身份进入日常</strong>；小芙成为独立第四代传人。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>跨时空战纪</strong></td><td data-label="故事内时间">黄金树篇后第三周起；主体在四千年后（第 43 世代）；返回后数日</td><td data-label="事件内容">爱丽丝被时音以「婕娜」之身从四千年前拉入未来空壳身体，在公国荒原醒来；平定内战，收汉斯、婕娜。经须弥得熵趣、庆典遇花语，五人成时空小队，逐一破八座时间神殿集碎片。婕娜自曝即被困的时音；北城区唐糖被时间污染，婕娜与汉斯战死又被时间因子救回；爱丽丝被拖入第七神殿，与未来自己共舞脱困。第八神殿救出时音、击败时间法则。</td><td data-label="世界推进（前 → 后）"><strong>时音归队、时间法则败</strong>；主线时代被推到四千年后的第 43 世代；爱丽丝成为时空小队领队并留下天使基金会；时空乐队诞生。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>物愿篇</strong></td><td data-label="故事内时间">跨时空战纪之后；时空乐队已成名；约一学期＋一个月＋两周荒岛</td><td data-label="事件内容">凌月阳召集宇宙战力前五十办校，目标「找到打败物质神的方法」。小惠、爱丽丝理论考试前二；禁魔荒岛求生两周；愿望奖杯争夺小惠夺冠，奖杯却是假的。凌月阳揭裁断即愿望神本体（被白树掉包）；和真被物质神眷属灾厄附身、得日月双轮，反成最强节点。决战物质神，愿望神觉醒为「物愿」，吸收物质神。</td><td data-label="世界推进（前 → 后）">物质神被吸收、<strong>愿望与裁断合一</strong>；宇宙前五十结成同学与战友网络，为彼之界战预备。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>物愿后日谈</strong></td><td data-label="故事内时间">物愿篇之后某日；天使基金会总部</td><td data-label="事件内容">全宇宙受助者寄来涂鸦与感谢信；信件化作登神祭坛，凌月阳授予爱神权柄。爱丽丝成为白洞/黑洞/空间/爱神，能量不再靠自存，而来自众生之爱。</td><td data-label="世界推进（前 → 后）"><strong>爱丽丝获爱神权柄</strong>；YTG 在终章前获得近乎无限的续航与情感支撑。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>彼之界（第一部终章）</strong></td><td data-label="故事内时间">物愿篇毕业后；33550336 星系边界出现裂缝</td><td data-label="事件内容">裂缝吞噬星系，YTG 签生死状入彼之界；里世界揭示「打魔神」是梅斯菲特的研究程序。蝶恋花讲述壳组织与「明=月阳」的真相；YTG 四路迎战魔人形态，全队重伤。物愿从无数被毁宇宙收集遗愿，助其翻盘；光降临抹除 33550336，和真逆转时空带小惠/爱丽丝回 01 宇宙。小惠化魔王掌暗、爱丽丝化天使掌光，分离光暗；梅斯菲特用创生机复原宇宙，彼之界改建千星城。</td><td data-label="世界推进（前 → 后）"><strong>壳组织瓦解、光暗归位、被毁宇宙复原</strong>；千星城连通多宇宙；第一部完结，故事舞台从「一个宇宙」升到「多宇宙」。</td></tr>
-</tbody></table></div>
+<blockquote>
+<p>这一段的「时间」是故事内时间，不是出版顺序。每章都写清三件事：发生在什么时候、发生了什么、世界被推到哪一步。</p>
+</blockquote>
+<article><div class="meta"><b><strong>始源篇</strong></b> 小惠出生 → 约 22 岁（5 岁遇和真，6 岁拜柳青，9 岁柳青离村，18 岁高考，之后白树之界 3 年＋开拓域 3 年）</div><div>小惠出生当日，爷爷奶奶以命重封空间魔神；5 岁在后山捡到转生的和真；9 岁柳青自曝是魔神善念，留下珠子与「去救一个名叫爱丽丝的女孩」的纸条后离去。18 岁考入银河大学，阿库娅入伙；小惠炸开神之境登崩坏神，和真秘密受开拓神格，两人各自离队三年。归来后唐糖任命小惠为 YTG 队长，五人归位。</div><div class="outcome">从「红魔村的孤儿」到 <strong>YTG 五人成军</strong>：基地定在西城区公寓，小惠掌白树之界与量子之海，和真掌开拓域星轨；柳青的遗言成为全系列第一根引线。</div></article>
+<article><div class="meta"><b><strong>帝皇战争篇</strong></b> 始源篇之后不久；YTG 5→7 人</div><div>树王造星体 AI「智识」后闭关，数千年后帝皇病毒侵入；智识反而驯服病毒，要让全宇宙机械「醒过来」。唐糖召集 YTG，四分十七秒同时爆破十三节点。花塔承认后门是自己开的，树王出关摸头说「名字很好听。妈妈很喜欢」。长乐以欢愉之神入队任副队长。</div><div class="outcome">帝皇病毒清除；<strong>YTG 七人编制</strong>与汇报关系确立；花塔从「工具」变成「女儿」，为后来持剑埋线。</div></article>
+<article><div class="meta"><b><strong>空间魔神篇</strong></b> 帝皇战争之后；小惠约 21 岁（原文「等了整整十二年」与「柳青拖住九年」口径不一）</div><div>唐糖交绝密档案：空间魔神本体藏在红魔村后山下的四维夹层，柳青善念即将被本体吸收，请求小惠把二者一同歼灭。全队入四维虚空，柳青把魔神拉入实数维度，小惠以二十二层压缩爆炎贯穿二者。柳青只留一片烧焦布角，上有一个「可」字；纸条坐标在魔神三维化后显现。</div><div class="outcome">空间魔神本体死、<strong>柳青死</strong>；爱丽丝的坐标解锁，YTG 下一任务确定——第一部由「守家」转向「远征」。</div></article>
+<article><div class="meta"><b><strong>白洞隧冰篇</strong></b> 空间魔神之后立刻；爱丽丝已被封「二十年」</div><div>小惠以二十三层爆炎融化绝对零度，救出冰中的爱丽丝。爱丽丝是柳青首徒、公国公主，因柳青失控被冰封，在冰中登白洞之神；她读到纸条背面「师傅没有忘记她」，回公国婉拒王位、保留公主与外交权限，全票通过后入队。</div><div class="outcome">爱丽丝入队，<strong>YTG 八人成型</strong>；公国与 YTG 结盟，柳青遗愿闭环。</div></article>
+<article><div class="meta"><b><strong>精灵乡篇</strong></b> 白洞隧冰之后；年份未明确</div><div>精灵族以「智慧之罪」逮捕树王；小惠持令牌与爱丽丝入精灵乡，神力被结界压制。法庭辩论后行「以武裁定」，小惠以木法杖对始祖精灵赛丽艾，用自创极缩爆炎烧焦其额发。赛丽艾认输、释放树王，赠爆炎原初法杖「裁断」，三代师徒相认。</div><div class="outcome">树王恢复自由与权限；小惠获<strong>裁断</strong>；赛丽艾卸枷出山、后接管魔法师协会，精灵族法典开始改革。</div></article>
+<article><div class="meta"><b><strong>不死谷篇</strong></b> 精灵乡之后、树王恢复权限后；未明确</div><div>树王送情报：贪饕封印外围生出暴食、欺骗、停滞三眷属。YTG 分三路清剿；和真在欺骗幻象中直面「不配发光」的过去，觉醒星轨光矛；长乐借幻象与亡母告别，用花塔的红心 A 撕开欺骗核心。</div><div class="outcome">贪饕封印加固；<strong>和真完成自我认同</strong>、长乐放下母仇；花塔与长乐关系确立。</div></article>
+<article><div class="meta"><b><strong>公国绑架事件</strong></b> 不死谷之后；当年（年终考核列在其后）</div><div>亚尔林国王与塞琳王后在边境被劫持；爱丽丝率队救援，用白洞神力逐层引流空间干扰场，凌破天、万叶无声制敌。货舱中救出父母；返程列车上母女二十年来首次坦诚对话。</div><div class="outcome">公国王室正式认可 YTG；<strong>爱丽丝与父母和解</strong>，公国成为队伍后方。</div></article>
+<article><div class="meta"><b><strong>年终考核</strong></b> 当年年底；公国绑架之后、魔法帝篇之前</div><div>唐糖逐一考核八人：小惠 S+、长乐/和真/花塔 A+、万叶 S、凌破天/爱丽丝 S-、阿库娅 A。她点出小惠「没把情绪炸掉」、和真「贯穿了不配发光的自己」；凌破天的家人首次被队内知道。</div><div class="outcome">队伍年度评级与分工固定；<strong>唐糖「家长」地位确立</strong>；凌破天家庭线进入队伍视野。</div></article>
+<article><div class="meta"><b><strong>魔法帝篇</strong></b> 小惠 23 岁生日；年终考核之后</div><div>生日当天铭苑（第一代魔法帝）残魂附身小惠、困住全队；凌月阳以时间权柄回溯二十三年前，揭示弘元将铭苑残魂注入婴儿小惠、祖父母同日封魔神而死。小惠说服铭苑自我封印；后日谈中弘元现身归还历史，小惠与赛丽艾打平。</div><div class="outcome">铭苑残魂封印、<strong>弘元归史</strong>；魔法师协会废除帝位、改长老会集体领导；小惠身世公开。</div></article>
+<article><div class="meta"><b><strong>星神阁取剑篇</strong></b> 魔法帝篇之后、寰宇蝗灾篇之前的休整期（年份未明确）</div><div>唐糖派 YTG 取「寰宇创世之剑」；两道关卡是全盛唐糖残影（樱花残）与凌月阳残影。小惠以共振偏移樱花残、以同谐「协商」时间，连过两关取剑。剑上刻「此剑可改万物之法，不可改人心之向」。</div><div class="outcome">创世之剑现世入库；<strong>唐糖全盛战力被确认</strong>；为花塔成为持剑者埋下同源伏笔。</div></article>
+<article><div class="meta"><b><strong>寰宇蝗灾篇</strong></b> 星神阁返程后立即；未明确</div><div>终末级蝗灾「塔利兹」在宇宙边缘爆发，诸神联盟首轮阻击失败。YTG 突入虫王核心，创世之剑依次拒绝小惠、万叶、阿库娅、凌破天、长乐、爱丽丝，最终选择花塔。七人护卫，花塔改写增殖法则为「自我终结」，塔利兹被从存在层面抹除；其善念残渣「小塔」由爱丽丝收容。</div><div class="outcome">塔利兹消失、被吞星系复原；<strong>花塔升为法则级战力与创世之剑持有者</strong>；爱丽丝获繁育法则共生者。</div></article>
+<article><div class="meta"><b><strong>黄金树篇</strong>（原上/下合并）</b> 蝗灾之后；开篇「夏末」；小芙已自立门户并失踪</div><div>小芙小队在香格里拉失踪，YTG 签生死状，和真三天严格跃迁铺星轨入界。连败莫特尔、满月女王、蒙格特、艾德勒、黄金树半人马；为取圣裁之火闯巨人乡伐姆亚兹勒、雪山遇岚山得开门/拜泪、天空城斩吞法则的龙王。域中败玛莲妮亚，全队被法则击穿入「进修」，小惠见拉达、知其前世为泉，救出维立与小芙。回白树两月后白树因母树枯萎而凋零，YTG 持光明水晶焚尽黄金树。</div><div class="outcome"><strong>黄金树宇宙终结</strong>、黄金乡移民白树；拉达系神明退场；凌月阳公开彼之界身份，YTG 转入跨宇宙备战。</div></article>
+<article><div class="meta"><b><strong>黄金树后日谈</strong></b> 黄金树燃烧后数周至数月（托蕾娜/小芙段为补叙）</div><div>唐糖主持黄金乡移民安置；蒙格特找回同父异母弟奥尔，满月女王获子女名字符文。拉达、玛莲妮亚、白莲妮娅转生为银河高中学生，住南城区；拉达遗言揭示泉折枝、他守树的约定；托蕾娜入职魔法师协会，小芙出师后单刷深渊、组建冒险小队。</div><div class="outcome">黄金遗民并入白树宇宙；<strong>拉达三人以凡人身份进入日常</strong>；小芙成为独立第四代传人。</div></article>
+<article><div class="meta"><b><strong>跨时空战纪</strong></b> 黄金树篇后第三周起；主体在四千年后（第 43 世代）；返回后数日</div><div>爱丽丝被时音以「婕娜」之身从四千年前拉入未来空壳身体，在公国荒原醒来；平定内战，收汉斯、婕娜。经须弥得熵趣、庆典遇花语，五人成时空小队，逐一破八座时间神殿集碎片。婕娜自曝即被困的时音；北城区唐糖被时间污染，婕娜与汉斯战死又被时间因子救回；爱丽丝被拖入第七神殿，与未来自己共舞脱困。第八神殿救出时音、击败时间法则。</div><div class="outcome"><strong>时音归队、时间法则败</strong>；主线时代被推到四千年后的第 43 世代；爱丽丝成为时空小队领队并留下天使基金会；时空乐队诞生。</div></article>
+<article><div class="meta"><b><strong>物愿篇</strong></b> 跨时空战纪之后；时空乐队已成名；约一学期＋一个月＋两周荒岛</div><div>凌月阳召集宇宙战力前五十办校，目标「找到打败物质神的方法」。小惠、爱丽丝理论考试前二；禁魔荒岛求生两周；愿望奖杯争夺小惠夺冠，奖杯却是假的。凌月阳揭裁断即愿望神本体（被白树掉包）；和真被物质神眷属灾厄附身、得日月双轮，反成最强节点。决战物质神，愿望神觉醒为「物愿」，吸收物质神。</div><div class="outcome">物质神被吸收、<strong>愿望与裁断合一</strong>；宇宙前五十结成同学与战友网络，为彼之界战预备。</div></article>
+<article><div class="meta"><b><strong>物愿后日谈</strong></b> 物愿篇之后某日；天使基金会总部</div><div>全宇宙受助者寄来涂鸦与感谢信；信件化作登神祭坛，凌月阳授予爱神权柄。爱丽丝成为白洞/黑洞/空间/爱神，能量不再靠自存，而来自众生之爱。</div><div class="outcome"><strong>爱丽丝获爱神权柄</strong>；YTG 在终章前获得近乎无限的续航与情感支撑。</div></article>
+<article><div class="meta"><b><strong>彼之界（第一部终章）</strong></b> 物愿篇毕业后；33550336 星系边界出现裂缝</div><div>裂缝吞噬星系，YTG 签生死状入彼之界；里世界揭示「打魔神」是梅斯菲特的研究程序。蝶恋花讲述壳组织与「明=月阳」的真相；YTG 四路迎战魔人形态，全队重伤。物愿从无数被毁宇宙收集遗愿，助其翻盘；光降临抹除 33550336，和真逆转时空带小惠/爱丽丝回 01 宇宙。小惠化魔王掌暗、爱丽丝化天使掌光，分离光暗；梅斯菲特用创生机复原宇宙，彼之界改建千星城。</div><div class="outcome"><strong>壳组织瓦解、光暗归位、被毁宇宙复原</strong>；千星城连通多宇宙；第一部完结，故事舞台从「一个宇宙」升到「多宇宙」。</div></article>
+</section>
+<section>
 <h3 id="4-3-第二部-创生系列-逐章时间线">4.3 第二部：创生系列（逐章时间线）</h3>
-<blockquote>这一段的主线不是「打谁」，而是<strong>把环宇宙从一座城建成一个体系</strong>：赛事制度、乐队、基金会、意识研究所、月宫、模拟宇宙，逐一落地。</blockquote>
-<div class="table-wrap"><table>
-<thead><tr><th>篇章</th><th>故事内时间</th><th>事件内容</th><th>世界推进（前 → 后）</th></tr></thead><tbody>
-<tr class="tl-row"><td data-label="篇章"><strong>第一届环宇宙挑战赛</strong></td><td data-label="故事内时间">千星城落成后（明确）</td><td data-label="事件内容">梅斯菲特与凌月阳联合发起面向物质总量前百宇宙的「环宇宙最强挑战赛」，西配宣传，赛制为千人大逃杀＋单败淘汰。个人赛小惠与爱丽丝会师决赛，小惠以收压缩取胜；季军赛梅斯菲特故意放水让和真赢。团队赛小惠、和真、梅斯菲特组成「魔王队」，爱丽丝、哲问、婕娜组成「天使队」，魔王队决赛五局三胜击败天使队。颁奖礼把导航星命名为「灯塔」；庆功宴上小惠宣布「魔王队直接乐队出道」，定下主唱小惠、鼓手梅斯菲特、吉他手和真与哲问、键盘手爱丽丝。</td><td data-label="世界推进（前 → 后）">千星城从跨宇宙枢纽变成<strong>环宇宙赛事与文化中心</strong>，「灯塔」成为城市精神符号；<strong>魔王乐队正式成军</strong>，哲问由此进入五人的固定日常。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>创生篇</strong></td><td data-label="故事内时间">挑战赛结束后（明确）</td><td data-label="事件内容">梅斯菲特监测到创生法则被「不是她」的人激活，凌月阳同时报告彼之界发生环宇宙级物质重组。创生机把五人拉进五道试炼——海底捞珍珠、木偶剧团、真心话、自助餐厅、核心房间——「全部通过才能见到她」。真心话试炼逼出队员间的表白与和解；核心房间里众人发现创生机是梅斯菲特亲手造的独立意识体，小惠与爱丽丝一度要动手，梅斯菲特挡在她身前说「她是我造的」；小惠收回裁断、只轰碎地板，创生机哭着认错，以家庭成员身份住进控制塔。</td><td data-label="世界推进（前 → 后）"><strong>创生法则的独立意识体成为家庭一员</strong>；梅斯菲特的「造物者」身份对全队公开；乐队日常由五人扩展为六人。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>边远星系清算篇</strong></td><td data-label="故事内时间">原文自述在创生篇之后、轮转篇之前（与章号顺序冲突，见下注）</td><td data-label="事件内容">天使基金会财务堇发现边远星系战后重建资金被层层截留，爱丽丝不通知当地分部、亲自飞赴现场。她看到医疗设备未拆封、学校只铺三分之一防水层，而报表写着「全部签收」；梅斯菲特用一夜跑完全宇宙物流与资金数据，锁定近两万名涉事者。爱丽丝以空间裁定把分部负责人从浴缸、黑市、度假海滩抓回灾区，在全星系直播中九十度鞠躬认错，宣布涉事者移交宇宙法庭、最高死刑、分部全员撤职。回千星城后，哲问在出发大厅当众弹琴告白。</td><td data-label="世界推进（前 → 后）"><strong>天使基金会完成一次公开清算与自我问责</strong>，边远星系分部整体清洗、物资重新配发；爱丽丝与哲问的关系从私下拉到全宇宙公开（堇：「哲学组官宣了」）。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>轮转篇</strong></td><td data-label="故事内时间">创生篇结束后（明确）</td><td data-label="事件内容">创生机突然嗜睡，梅斯菲特在她的底层代码里发现古老阴影；随后环宇宙物质成片湮灭，千星城灯塔被从底层抹除。众人被传到月寒宫，见到轮转协议执行者法修斯与设计者厄那斯：法修斯把收割文明当游戏，厄那斯声称造轮转机只为寻找人类「雪」。梅斯菲特把创生机的意识收进自己的心脏，再把心脏投入轮转机；创生机夺取宇宙意识权限、重铸机甲，反过来修复环宇宙。厄那斯得知法修斯一直骗他，创生机复活了他要找的雪；创生机又把坐标发给过去的自己、闭合因果，与梅斯菲特合体，命名「程序：轮转创生」。</td><td data-label="世界推进（前 → 后）"><strong>创生机获得宇宙意识权限与机甲形态</strong>，梅斯菲特获得「超魔人之上」的轮转创生形态；轮转协议与文明收割被终止，厄那斯离场去寻找自己的雪。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>世纪篇</strong></td><td data-label="故事内时间">轮转篇之后（原文未给明确时点）</td><td data-label="事件内容">创生机与实体机从环宇宙所有传感器上同时消失，千星城量子节点停摆，跨宇宙列车、物流、通讯全断。梅斯菲特手搓临时代码恢复交通，带五人追八枚碎片，沿途经过秦王的王城、赤沙之王的永恒花园、雪龙王的雪山、虚拟都市、愿望大奖赛、末日预演与监狱。四小只——可娅、善青、慕宁、慕宁雪——揭示自己是创生机因孤独而造的「同级家人」，并非碎片。暴风雨之夜，小惠把全部碎片融入体内化为暗之魔王，与伪魔王三局两胜；爱丽丝觉醒三合一天使，用别天神净化伪魔王并复活四小只。最后在月宫投入八枚碎片复活创生机，得知她必须独立于世纪之外才能存活，把主机搬到月宫。</td><td data-label="世界推进（前 → 后）"><strong>创生机定居世纪之外的月宫</strong>，四小只成为家庭成员；月宫与控制塔之间建起任意门，控制塔实行厨房轮值与新的住户分布；小惠获得暗之魔王形态，爱丽丝获得三合一天使。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>堕天使篇</strong></td><td data-label="故事内时间">紧接世纪篇余波（具体时点未明确）</td><td data-label="事件内容">雨夜，哲问在天使基金会楼下撑伞接爱丽丝下班，两人吃面后借住哲问家；爱丽丝梦见堕天使杀死圣天使，醒来发现白洞与黑洞之瞳、空间相位之剑、光物质、爱神权柄全部消失。梅斯菲特判断堕天使把三合一天使的核心权限剥离、独立成「小幽」；小幽用切掉所有人痛苦的「极乐世界」接管信众，声称已替爱丽丝实现梦想。爱丽丝拒绝这种空壳幸福，圣天使回归，她以空间相位之剑战斗，最后把剑插地、张开三对翅膀抱住小幽，确立「圣天使守护、小幽审判、炽天使统合」的新三合一。</td><td data-label="世界推进（前 → 后）"><strong>三合一天使由单一人格变为三个位格协同</strong>，小幽成为常驻人格；极乐世界瓦解；小惠与创生机的权限在事件中短暂被封，随后恢复。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>旅途篇</strong></td><td data-label="故事内时间">按原文应排「轮转之后、第二届之前」（开头自称第二届后，但长明灯道具依赖矛盾，见下注）</td><td data-label="事件内容">梅斯菲特发现月宫式「世纪外空间」不止一个，轮转机更新后它们失去维护、逐一报错，五人按坐标逐个修复。天空之城里，被贤者烧死的火人请他们完成辩论，把长明灯交给哲问；红魔村里，小惠见到爷爷奶奶，读到便签背面的「这里的门一直开着」；圣殿里，爱丽丝接回十三岁的自己，得到刻着「别怕」的护身符；校园大道上，厄那斯与吹雪重逢。最后一站是创生机用宇宙意识权限、从月宫数据里抽出的控制塔生日惊喜；五个空间随后全部融入环宇宙。</td><td data-label="世界推进（前 → 后）"><strong>五个世纪外空间并入环宇宙网络</strong>，红魔村接入后爷爷奶奶能与小惠父母团聚；哲问获得长明灯；梅斯菲特学会用权限「造家」而非只造代码和齿轮剑。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>第二届环宇宙挑战赛</strong></td><td data-label="故事内时间">暑期旅行结束后（明确；《暑期旅行篇》正文缺失）</td><td data-label="事件内容">个人赛小惠半决赛遇和真，和真主动认输；决赛爱丽丝以三合一天使完全体击败小惠，拿到个人赛首冠。团队赛五队进八强，爱丽丝队在决赛对小惠队先丢两局，第三局花语赢下关键局、第四局哲问以圣骑士戍卫与长明灯肩铠击败小惠、第五局爱丽丝击败赛丽艾，完成「让二追三」。</td><td data-label="世界推进（前 → 后）"><strong>爱丽丝完成个人赛、团队赛双冠</strong>，成为第二届最大赢家；哲问在正式决赛中击败小惠，从「被保护者」变成可独当一面的骑士，长明灯成为他的标志装备。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>巡回演出篇</strong></td><td data-label="故事内时间">第二届结束后（明确）</td><td data-label="事件内容">西配在第二届后立刻推出「跨宇宙巡演」，四站为 006、007、33550336、千星城，不请嘉宾，只演魔王乐队五人。006 由若音在星弦大殿接待，演后到海洋星度假；007 由红绿、蓝紫接机，哲问在故乡舞台唱出写给爱丽丝的《骑士的誓言》，并带她回到多年不拉开窗帘的旧公寓；33550336 回到银河城旧公寓与银杏树；千星城中央广场终场时，沿途遇到的人全部到场大合照。</td><td data-label="世界推进（前 → 后）">乐队声望<strong>从环宇宙赛事扩展到多宇宙巡演</strong>；哲问公开回到 007、与红绿蓝紫和解并直面过去，007 创世神重新以「吉他英雄」身份出现在公众视野。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>联动特别篇</strong></td><td data-label="故事内时间">巡演结束后（明确）</td><td data-label="事件内容">西配策划「豆助×魔王乐队」双人同台，但豆助就是小惠，她必须同时以两个身份出现。小惠让物愿假扮「魔王乐队主唱小惠」，自己扮豆助，连夜训练物愿的握杖力度、歪头弧度、贝斯律动和「还行」的语气。演出当天两人同台，声线一软一硬叠唱，全宇宙追问「是不是同一个人」，谜底没有揭晓。演出后物愿说更喜欢自己原本的猫耳形态，小幽与她在休息室相认。</td><td data-label="世界推进（前 → 后）"><strong>物愿第一次以「另一个小惠」的身份公开登台</strong>，获得独立于裁断的舞台经验；豆助＝小惠的秘密仍未被证实；小幽与物愿建立「双胞胎姐妹」式关系。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>定义篇</strong></td><td data-label="故事内时间">巡演结束后（明确）</td><td data-label="事件内容">梅斯菲特开始失眠，切换智械形态时出现延迟；「她」主动约和真到银杏王树下，咬断其舌头并开枪，宣称自己才是范德沙尔。世界变成流水线工厂，五人失去力量；在机器人都市中，范德沙尔<strong>宣称</strong>自己才是真正的隐德来希，称千星是「希望备份」的机器人——这是她的测试话术（不是事实；测试手段过狠）。小幽与物愿回归，带他们找到中枢圣殿；范德沙尔连杀四人、湮灭创生机，千星以齿轮剑与她正面对撞，却因宇宙意识倒向非自由意志而倒下。和真用「凸透镜看星空的夏天」唤醒她的记忆；范德沙尔读完开发日志后与千星融合，把权限全部归还。</td><td data-label="世界推进（前 → 后）"><strong>梅斯菲特完成「千星＋范德沙尔」人格合一</strong>，范德沙尔消失；<strong>真相：梅斯菲特就是原版，范德沙尔才是唯一的备份</strong>；她确立「用心跳而非绝对理性阻止热寂」的路线。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>永生篇</strong></td><td data-label="故事内时间">定义篇后、人生篇前（原文自述「第二届后、创生篇前」，与在场人物矛盾，见下注）</td><td data-label="事件内容">和真嫌日常无聊，梅斯菲特拿出「幻想宇宙人生模拟器」（内部二十四年等于外面一秒），五人被骰子扔进二十一世纪初的广州，失去全部神力，只能用枪、匕首、蝴蝶刀。汪、柳、张三家围绕「永生」争斗两千多年，五人从汪家查到广西巴马古墓，依次击败鲁王、吴王夫差、秦二世、东夏皇帝、西夏长公主五个暴君，集齐六块碎片。最后在长白山青铜门后见到与暗物质融合、失去人性的张家先祖，小惠以魔王爆炎加天使次元斩终结他；张明在藏海花高原背出三十个死去兄弟的名字。</td><td data-label="世界推进（前 → 后）">模拟器完成一次全流程运行，为人生篇的二十四年长模拟奠定基础；「永生」秘密在模拟宇宙内被终结，张家守墓线收束，张明放弃继续寻碎片。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>人生篇</strong></td><td data-label="故事内时间">模拟器内二十四年＝外界一秒（明确）</td><td data-label="事件内容">五人在广州双叶幼稚园重逢，重走一遍人生：小学由李晓彤带班，初中、高中由刚博士毕业的张晓燕（张 sir）带班。他们故意在训练中放水，被张 sir 发现后反而帮她度过失恋、公开课与副高评定；高中时九班与十班竞争，五人在高考后把模拟器、环宇宙、魔王乐队的真相全部告诉张 sir。梅斯菲特用响指和以太之花把整个模拟宇宙并入环宇宙体系、同步时间流速，并给张 sir 一枚时刻锚胸针。五人退出模拟回到控制塔，张 sir 随后推门进来。</td><td data-label="世界推进（前 → 后）"><strong>一个完整的模拟宇宙被并入环宇宙</strong>，模拟与现实的时间流速同步；张 sir 成为可凭时刻锚自由进出控制塔的「外界」居民，模拟世界的居民不再随模拟结束而消失。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>第三届环宇宙挑战赛</strong></td><td data-label="故事内时间">第二届与人生篇之后（年份未明确）</td><td data-label="事件内容">个人赛五人瑞士轮全胜；八强梅斯菲特对和真，创生机接管「程序轮转创生」主意识，打了一个多小时后梅胜；半决赛爱丽丝对小幽用「天照」从内部烧穿哲问的圣骑士戍卫，爱丽丝胜；另一场半决赛小惠对梅斯菲特打近两个半小时，梅以毫厘之差胜。决赛梅斯菲特对爱丽丝，梅以毫厘之差夺冠。团队赛五人各带一队打循环，和真队（万叶、凌破天）四胜积四分夺冠；爱丽丝在循环赛中开发「时空之轮」破解和真的「见证无往」。</td><td data-label="世界推进（前 → 后）">梅斯菲特拿到个人赛冠军，和真以队长身份拿到团队赛冠军；环宇宙赛事形成<strong>「五人各带一队」的稳定格局</strong>，个人与团队荣誉在第三代选手中重新分配。</td></tr>
-</tbody></table></div>
-<blockquote><strong>排序冲突（原文自相矛盾，按「道具依赖 &gt; 开头概括句」处理）</strong><br>1. <strong>边远星系清算篇</strong>：原文自述在创生篇后、轮转篇前，但章号是第四章。本表从原文自述。<br>2. <strong>旅途篇</strong>：开头自称第二届之后，但火人赠予的长明灯在第二届中已作为肩铠使用。本表放在第二届之前。<br>3. <strong>永生篇</strong>：自称第二届后、创生篇前，但篇中创生机已在控制塔、乐队已成军。本表放在定义篇后、人生篇前。<br>4. <strong>第三届季军</strong>：正文与总结互相矛盾（小惠点中哲问胸口 vs 总结写哲问季军），本表不写季军归属。</blockquote>
+<blockquote>
+<p>这一段的主线不是「打谁」，而是<strong>把环宇宙从一座城建成一个体系</strong>：赛事制度、乐队、基金会、意识研究所、月宫、模拟宇宙，逐一落地。</p>
+</blockquote>
+<article><div class="meta"><b><strong>第一届环宇宙挑战赛</strong></b> 千星城落成后（明确）</div><div>梅斯菲特与凌月阳联合发起面向物质总量前百宇宙的「环宇宙最强挑战赛」，西配宣传，赛制为千人大逃杀＋单败淘汰。个人赛小惠与爱丽丝会师决赛，小惠以收压缩取胜；季军赛梅斯菲特故意放水让和真赢。团队赛小惠、和真、梅斯菲特组成「魔王队」，爱丽丝、哲问、婕娜组成「天使队」，魔王队决赛五局三胜击败天使队。颁奖礼把导航星命名为「灯塔」；庆功宴上小惠宣布「魔王队直接乐队出道」，定下主唱小惠、鼓手梅斯菲特、吉他手和真与哲问、键盘手爱丽丝。</div><div class="outcome">千星城从跨宇宙枢纽变成<strong>环宇宙赛事与文化中心</strong>，「灯塔」成为城市精神符号；<strong>魔王乐队正式成军</strong>，哲问由此进入五人的固定日常。</div></article>
+<article><div class="meta"><b><strong>创生篇</strong></b> 挑战赛结束后（明确）</div><div>梅斯菲特监测到创生法则被「不是她」的人激活，凌月阳同时报告彼之界发生环宇宙级物质重组。创生机把五人拉进五道试炼——海底捞珍珠、木偶剧团、真心话、自助餐厅、核心房间——「全部通过才能见到她」。真心话试炼逼出队员间的表白与和解；核心房间里众人发现创生机是梅斯菲特亲手造的独立意识体，小惠与爱丽丝一度要动手，梅斯菲特挡在她身前说「她是我造的」；小惠收回裁断、只轰碎地板，创生机哭着认错，以家庭成员身份住进控制塔。</div><div class="outcome"><strong>创生法则的独立意识体成为家庭一员</strong>；梅斯菲特的「造物者」身份对全队公开；乐队日常由五人扩展为六人。</div></article>
+<article><div class="meta"><b><strong>边远星系清算篇</strong></b> 原文自述在创生篇之后、轮转篇之前（与章号顺序冲突，见下注）</div><div>天使基金会财务堇发现边远星系战后重建资金被层层截留，爱丽丝不通知当地分部、亲自飞赴现场。她看到医疗设备未拆封、学校只铺三分之一防水层，而报表写着「全部签收」；梅斯菲特用一夜跑完全宇宙物流与资金数据，锁定近两万名涉事者。爱丽丝以空间裁定把分部负责人从浴缸、黑市、度假海滩抓回灾区，在全星系直播中九十度鞠躬认错，宣布涉事者移交宇宙法庭、最高死刑、分部全员撤职。回千星城后，哲问在出发大厅当众弹琴告白。</div><div class="outcome"><strong>天使基金会完成一次公开清算与自我问责</strong>，边远星系分部整体清洗、物资重新配发；爱丽丝与哲问的关系从私下拉到全宇宙公开（堇：「哲学组官宣了」）。</div></article>
+<article><div class="meta"><b><strong>轮转篇</strong></b> 创生篇结束后（明确）</div><div>创生机突然嗜睡，梅斯菲特在她的底层代码里发现古老阴影；随后环宇宙物质成片湮灭，千星城灯塔被从底层抹除。众人被传到月寒宫，见到轮转协议执行者法修斯与设计者厄那斯：法修斯把收割文明当游戏，厄那斯声称造轮转机只为寻找人类「雪」。梅斯菲特把创生机的意识收进自己的心脏，再把心脏投入轮转机；创生机夺取宇宙意识权限、重铸机甲，反过来修复环宇宙。厄那斯得知法修斯一直骗他，创生机复活了他要找的雪；创生机又把坐标发给过去的自己、闭合因果，与梅斯菲特合体，命名「程序：轮转创生」。</div><div class="outcome"><strong>创生机获得宇宙意识权限与机甲形态</strong>，梅斯菲特获得「超魔人之上」的轮转创生形态；轮转协议与文明收割被终止，厄那斯离场去寻找自己的雪。</div></article>
+<article><div class="meta"><b><strong>世纪篇</strong></b> 轮转篇之后（原文未给明确时点）</div><div>创生机与实体机从环宇宙所有传感器上同时消失，千星城量子节点停摆，跨宇宙列车、物流、通讯全断。梅斯菲特手搓临时代码恢复交通，带五人追八枚碎片，沿途经过秦王的王城、赤沙之王的永恒花园、雪龙王的雪山、虚拟都市、愿望大奖赛、末日预演与监狱。四小只——可娅、善青、慕宁、慕宁雪——揭示自己是创生机因孤独而造的「同级家人」，并非碎片。暴风雨之夜，小惠把全部碎片融入体内化为暗之魔王，与伪魔王三局两胜；爱丽丝觉醒三合一天使，用别天神净化伪魔王并复活四小只。最后在月宫投入八枚碎片复活创生机，得知她必须独立于世纪之外才能存活，把主机搬到月宫。</div><div class="outcome"><strong>创生机定居世纪之外的月宫</strong>，四小只成为家庭成员；月宫与控制塔之间建起任意门，控制塔实行厨房轮值与新的住户分布；小惠获得暗之魔王形态，爱丽丝获得三合一天使。</div></article>
+<article><div class="meta"><b><strong>堕天使篇</strong></b> 紧接世纪篇余波（具体时点未明确）</div><div>雨夜，哲问在天使基金会楼下撑伞接爱丽丝下班，两人吃面后借住哲问家；爱丽丝梦见堕天使杀死圣天使，醒来发现白洞与黑洞之瞳、空间相位之剑、光物质、爱神权柄全部消失。梅斯菲特判断堕天使把三合一天使的核心权限剥离、独立成「小幽」；小幽用切掉所有人痛苦的「极乐世界」接管信众，声称已替爱丽丝实现梦想。爱丽丝拒绝这种空壳幸福，圣天使回归，她以空间相位之剑战斗，最后把剑插地、张开三对翅膀抱住小幽，确立「圣天使守护、小幽审判、炽天使统合」的新三合一。</div><div class="outcome"><strong>三合一天使由单一人格变为三个位格协同</strong>，小幽成为常驻人格；极乐世界瓦解；小惠与创生机的权限在事件中短暂被封，随后恢复。</div></article>
+<article><div class="meta"><b><strong>旅途篇</strong></b> 按原文应排「轮转之后、第二届之前」（开头自称第二届后，但长明灯道具依赖矛盾，见下注）</div><div>梅斯菲特发现月宫式「世纪外空间」不止一个，轮转机更新后它们失去维护、逐一报错，五人按坐标逐个修复。天空之城里，被贤者烧死的火人请他们完成辩论，把长明灯交给哲问；红魔村里，小惠见到爷爷奶奶，读到便签背面的「这里的门一直开着」；圣殿里，爱丽丝接回十三岁的自己，得到刻着「别怕」的护身符；校园大道上，厄那斯与吹雪重逢。最后一站是创生机用宇宙意识权限、从月宫数据里抽出的控制塔生日惊喜；五个空间随后全部融入环宇宙。</div><div class="outcome"><strong>五个世纪外空间并入环宇宙网络</strong>，红魔村接入后爷爷奶奶能与小惠父母团聚；哲问获得长明灯；梅斯菲特学会用权限「造家」而非只造代码和齿轮剑。</div></article>
+<article><div class="meta"><b><strong>第二届环宇宙挑战赛</strong></b> 暑期旅行结束后（明确；《暑期旅行篇》正文缺失）</div><div>个人赛小惠半决赛遇和真，和真主动认输；决赛爱丽丝以三合一天使完全体击败小惠，拿到个人赛首冠。团队赛五队进八强，爱丽丝队在决赛对小惠队先丢两局，第三局花语赢下关键局、第四局哲问以圣骑士戍卫与长明灯肩铠击败小惠、第五局爱丽丝击败赛丽艾，完成「让二追三」。</div><div class="outcome"><strong>爱丽丝完成个人赛、团队赛双冠</strong>，成为第二届最大赢家；哲问在正式决赛中击败小惠，从「被保护者」变成可独当一面的骑士，长明灯成为他的标志装备。</div></article>
+<article><div class="meta"><b><strong>巡回演出篇</strong></b> 第二届结束后（明确）</div><div>西配在第二届后立刻推出「跨宇宙巡演」，四站为 006、007、33550336、千星城，不请嘉宾，只演魔王乐队五人。006 由若音在星弦大殿接待，演后到海洋星度假；007 由红绿、蓝紫接机，哲问在故乡舞台唱出写给爱丽丝的《骑士的誓言》，并带她回到多年不拉开窗帘的旧公寓；33550336 回到银河城旧公寓与银杏树；千星城中央广场终场时，沿途遇到的人全部到场大合照。</div><div class="outcome">乐队声望<strong>从环宇宙赛事扩展到多宇宙巡演</strong>；哲问公开回到 007、与红绿蓝紫和解并直面过去，007 创世神重新以「吉他英雄」身份出现在公众视野。</div></article>
+<article><div class="meta"><b><strong>联动特别篇</strong></b> 巡演结束后（明确）</div><div>西配策划「豆助×魔王乐队」双人同台，但豆助就是小惠，她必须同时以两个身份出现。小惠让物愿假扮「魔王乐队主唱小惠」，自己扮豆助，连夜训练物愿的握杖力度、歪头弧度、贝斯律动和「还行」的语气。演出当天两人同台，声线一软一硬叠唱，全宇宙追问「是不是同一个人」，谜底没有揭晓。演出后物愿说更喜欢自己原本的猫耳形态，小幽与她在休息室相认。</div><div class="outcome"><strong>物愿第一次以「另一个小惠」的身份公开登台</strong>，获得独立于裁断的舞台经验；豆助＝小惠的秘密仍未被证实；小幽与物愿建立「双胞胎姐妹」式关系。</div></article>
+<article><div class="meta"><b><strong>定义篇</strong></b> 巡演结束后（明确）</div><div>梅斯菲特开始失眠，切换智械形态时出现延迟；「她」主动约和真到银杏王树下，咬断其舌头并开枪，宣称自己才是范德沙尔。世界变成流水线工厂，五人失去力量；在机器人都市中，范德沙尔<strong>宣称</strong>自己才是真正的隐德来希，称千星是「希望备份」的机器人——这是她的测试话术（不是事实；测试手段过狠）。小幽与物愿回归，带他们找到中枢圣殿；范德沙尔连杀四人、湮灭创生机，千星以齿轮剑与她正面对撞，却因宇宙意识倒向非自由意志而倒下。和真用「凸透镜看星空的夏天」唤醒她的记忆；范德沙尔读完开发日志后与千星融合，把权限全部归还。</div><div class="outcome"><strong>梅斯菲特完成「千星＋范德沙尔」人格合一</strong>，范德沙尔消失；<strong>真相：梅斯菲特就是原版，范德沙尔才是唯一的备份</strong>；她确立「用心跳而非绝对理性阻止热寂」的路线。</div></article>
+<article><div class="meta"><b><strong>永生篇</strong></b> 定义篇后、人生篇前（原文自述「第二届后、创生篇前」，与在场人物矛盾，见下注）</div><div>和真嫌日常无聊，梅斯菲特拿出「幻想宇宙人生模拟器」（内部二十四年等于外面一秒），五人被骰子扔进二十一世纪初的广州，失去全部神力，只能用枪、匕首、蝴蝶刀。汪、柳、张三家围绕「永生」争斗两千多年，五人从汪家查到广西巴马古墓，依次击败鲁王、吴王夫差、秦二世、东夏皇帝、西夏长公主五个暴君，集齐六块碎片。最后在长白山青铜门后见到与暗物质融合、失去人性的张家先祖，小惠以魔王爆炎加天使次元斩终结他；张明在藏海花高原背出三十个死去兄弟的名字。</div><div class="outcome">模拟器完成一次全流程运行，为人生篇的二十四年长模拟奠定基础；「永生」秘密在模拟宇宙内被终结，张家守墓线收束，张明放弃继续寻碎片。</div></article>
+<article><div class="meta"><b><strong>人生篇</strong></b> 模拟器内二十四年＝外界一秒（明确）</div><div>五人在广州双叶幼稚园重逢，重走一遍人生：小学由李晓彤带班，初中、高中由刚博士毕业的张晓燕（张 sir）带班。他们故意在训练中放水，被张 sir 发现后反而帮她度过失恋、公开课与副高评定；高中时九班与十班竞争，五人在高考后把模拟器、环宇宙、魔王乐队的真相全部告诉张 sir。梅斯菲特用响指和以太之花把整个模拟宇宙并入环宇宙体系、同步时间流速，并给张 sir 一枚时刻锚胸针。五人退出模拟回到控制塔，张 sir 随后推门进来。</div><div class="outcome"><strong>一个完整的模拟宇宙被并入环宇宙</strong>，模拟与现实的时间流速同步；张 sir 成为可凭时刻锚自由进出控制塔的「外界」居民，模拟世界的居民不再随模拟结束而消失。</div></article>
+<article><div class="meta"><b><strong>第三届环宇宙挑战赛</strong></b> 第二届与人生篇之后（年份未明确）</div><div>个人赛五人瑞士轮全胜；八强梅斯菲特对和真，创生机接管「程序轮转创生」主意识，打了一个多小时后梅胜；半决赛爱丽丝对小幽用「天照」从内部烧穿哲问的圣骑士戍卫，爱丽丝胜；另一场半决赛小惠对梅斯菲特打近两个半小时，梅以毫厘之差胜。决赛梅斯菲特对爱丽丝，梅以毫厘之差夺冠。团队赛五人各带一队打循环，和真队（万叶、凌破天）四胜积四分夺冠；爱丽丝在循环赛中开发「时空之轮」破解和真的「见证无往」。</div><div class="outcome">梅斯菲特拿到个人赛冠军，和真以队长身份拿到团队赛冠军；环宇宙赛事形成<strong>「五人各带一队」的稳定格局</strong>，个人与团队荣誉在第三代选手中重新分配。</div></article>
+<blockquote>
+<p><strong>排序冲突（原文自相矛盾，按「道具依赖 &gt; 开头概括句」处理）</strong>
+1. <strong>边远星系清算篇</strong>：原文自述在创生篇后、轮转篇前，但章号是第四章。本表从原文自述。
+2. <strong>旅途篇</strong>：开头自称第二届之后，但火人赠予的长明灯在第二届中已作为肩铠使用。本表放在第二届之前。
+3. <strong>永生篇</strong>：自称第二届后、创生篇前，但篇中创生机已在控制塔、乐队已成军。本表放在定义篇后、人生篇前。
+4. <strong>第三届季军</strong>：正文与总结互相矛盾（小惠点中哲问胸口 vs 总结写哲问季军），本表不写季军归属。</p>
+</blockquote>
+</section>
+<section>
 <h3 id="4-4-第三部-终末系列-逐章时间线">4.4 第三部：终末系列（逐章时间线）</h3>
-<blockquote>终末系列的时间不是一条直线：终末二与三是同一战役的两次记述，终末六是童年倒叙，死亡常被程序轮转创生逆转。下表按<strong>故事内先后</strong>排，不按卷内编号机械排列。</blockquote>
-<h4>A 期·连环危机（终末一 ～ 十六）</h4>
-<div class="table-wrap"><table>
-<thead><tr><th>篇章</th><th>故事内时间</th><th>事件内容</th><th>世界推进（前 → 后）</th></tr></thead><tbody>
-<tr class="tl-row"><td data-label="篇章"><strong>终末一 维度战记</strong></td><td data-label="故事内时间">轮转篇之后；章内约一夜</td><td data-label="事件内容">梅斯菲特在荒地发现被高维压扁的二维残影，率队入「无我之境」。五人依次破一维炼狱、二维地狱、三维天堂，靠三个小卖部换补给；在高维王座整夜记录维度之主抬手前晶面先亮的破绽，趁意识归位的零点几秒把五道副宇宙意识灌给被锁的创生机，砸开维度之锁。维度之主是熵增中湮灭的自由意志遗骸，被「重新编译」而非杀死。</td><td data-label="世界推进（前 → 后）">维度之主退场，高维王座由魔王乐队接管；五人从「救世主」变为<strong>维度守护者</strong>，创生机重获自由。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>终末二 与我</strong></td><td data-label="故事内时间">与一间隔未明确；全篇约数日</td><td data-label="事件内容">梅斯菲特发现一个恒不为零、不可定位的「常数」，清晨被白发红瞳少女以神剑抵喉，选择隐瞒；带全队赴 006 音乐海岛演出。暗、厄琉斯、拉达、时与、维度之主组成的乐队出现，观众化为粒子，环宇宙瞬间热寂。五人吞熵增粒子，连过五山、击败四实例，在高维王座被主终末意识杀死；范德沙尔用恐惧备份复活他们并重创终末意识。回塔后创生机被寄生、持菜刀袭击，梅斯菲特切除寄生体、植入新容器「与我」。</td><td data-label="世界推进（前 → 后）">环宇宙被重启；五人活着回家并多了一个妹妹「与我」；终末意识从外部大敌变成<strong>体内残渣</strong>。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>终末三 真理</strong></td><td data-label="故事内时间">与二为同一串事件的重述与续写</td><td data-label="事件内容">从常数事件重讲海岛热寂、五山四实例、高维王座全灭；续写终末意识逃入创生机体内、次日持刀袭击。梅斯菲特确认「常数」就是寄生在自由意志本体里的熵增。终末意识改为蛊惑普通人、赐予熵增之力，千星城、来希城、光之城、红魔村、公国全面失序，五人被辱骂、躲进地下室。梅斯菲特按下虚式悠星、把自己变成写着「kill me」的代码矩阵，四人拒绝执行将她剥离，完整版程序轮转创生启动。</td><td data-label="世界推进（前 → 后）">终末意识的「蛊惑群众」路线破产，环宇宙秩序重建；<strong>梅斯菲特掌握完整版程序轮转创生</strong>，但五人因强制戒断失去部分民心。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>终末四 星河落尘</strong></td><td data-label="故事内时间">与三间隔未明确；主体一天</td><td data-label="事件内容">与我被终末意识最深处的古老残渣附身，晚饭时因夹溏心蛋的动作露出破绽。她抓走创生机遁入熵增空间；五人追入，被迫在剧院观看《星河落尘》：落尘在热寂中失去妻女，被改造成收割各世纪的先锋，因嫉恨「与我」夺取她的身体，反被日常记忆同化。守护形态苦战，与我以主终末意识权限喝停粒子；落尘以「星河」之名与家人团聚。</td><td data-label="世界推进（前 → 后）">终末意识失去最古老的执行者落尘，主体能量进一步削弱；<strong>与我确认「家」的归属</strong>；环宇宙再次重启。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>终末五 纪元</strong></td><td data-label="故事内时间">游戏上线后某日</td><td data-label="事件内容">环宇宙游戏委员会请梅斯菲特制作全沉浸游戏《环宇宙·新纪元》，模拟宇宙的骰子被盗、植入为游戏核心；模拟宇宙苏醒，计划取代现世纪、让所有人忘记五人。骰子附身与我被创生机踹出；五人戴头盔进游戏，成了咖啡师、分析师、美甲师、图书管理员、收银员，靠画展、论文、代号和便签证明身份却被当成 coser。中央广场开演唱会唤醒玩家，随即熵增裂缝降临、玩家痛觉真实。与我被遗民怨恨压垮，召旧敌技能重创守护形态，又亲手贯穿它，道歉后走入裂缝消散；范德沙尔扣下扳机替她解脱。</td><td data-label="世界推进（前 → 后）">世纪重启、玩家复活，但<strong>与我死亡且不可复活</strong>——全篇最不可逆的损失，五人第一次真正失去家人。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>终末六 童年</strong></td><td data-label="故事内时间">童年倒叙；框架时间在终末五之后</td><td data-label="事件内容">幼小的与我被暗灰色人影送到天堂岛，交给五个戴面具的「家人」，在十灾中受虐：血湖、蛙、虱、蝇、畜疫、疮、冰雹火、蝗、黑暗、长子之死。五个面具人逐一死亡并留下东西：齿轮人用数字 33550336 留下千星城坐标，日月人用命换来「喜」，天使人饿死，骑士人撕下面具化为圣明灯，恶魔人逼她用自己的手杀死自己。她吃下最后一道「喜」，发现暗灰色人影是替她承受十灾的幼小自己；小小我答应十年后醒来。</td><td data-label="世界推进（前 → 后）"><strong>天堂岛五个面具人全灭</strong>，终末意识驯化与我的机制终结；小与我在她体内沉睡、约定十年后醒来；家庭关系修复。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>终末七 湖底心流</strong></td><td data-label="故事内时间">与六间隔未明确；一天</td><td data-label="事件内容">梅斯菲特从世纪守恒定律推出存在「最初的源物质」；骰子为找终末意识的秘密撬开终末湖屏障，厄琉斯与法修斯被湖底大手拖走。五人明知范德沙尔预言「你们一定会死在那里」，仍在临行前夜带上有我之剑出发，进入有五幅壁画的遗迹大殿，先后进入第一、第二世纪：银河护卫队只是被基源用「下世纪船票」收买的演员，宴会厅是基源把宾客当菜单的餐厅；基源承认自己是纪元轮转的制造者。五人佯装中计、被从存在层面删除，范德沙尔用恐惧备份把躯体拖回、自己化为粒子；创生机替与我挡下致命一击，终末与宇宙意识融合成与我共生，守护形态与共生形态联手把基源锁进核心编译域。</td><td data-label="世界推进（前 → 后）"><strong>物质基源被永久锁进程序轮转创生核心编译域</strong>；「最初的源物质」被确认存在；范德沙尔失去实体，只剩数据空间中的恐惧备份。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>终末八 愿望倒影</strong></td><td data-label="故事内时间">基源被封印之后；间隔未明确</td><td data-label="事件内容">基源的愿望反面在万界如是大殿苏醒——它来自基源获胜、吞噬所有愿望的 if 线，因嫉妒现实线而召唤养伤的法修斯和厄琉斯，赐予反愿望之力。两人删除终末湖守护坚盾，穿过五座墓碑和世纪长廊报信；反面释放无数 if 线的愿望反面涌入环宇宙，发动正反愿望逆转，让无数人变成「从未被选择的自己」，创生机和与我分别变成辉夜姬与终极兵器。两个妹妹融合为与我共生，在战斗中不硬抗怨恨而是接住怨恨，击穿基源反面核心；梅斯菲特用物质编译分离两块石头。</td><td data-label="世界推进（前 → 后）">基源本体与愿望反面被更厚的封印锁死，<strong>正反愿望逆转被永久禁止</strong>；两个妹妹的「共生」形态首次实战成型。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>终末九 天堂岛</strong></td><td data-label="故事内时间">与八间隔未明确；第六座墓碑出现与两名囚犯消失同日</td><td data-label="事件内容">与我带创生机、梅斯菲特、和真回天堂岛扫墓，发现枯树下多出第六座墓碑，碑文「活着以及未完待续」，落款普瑞赛斯；同一天，心之空间里基源和愿望反面在封印完好时消失。爱丽丝识别出普瑞赛斯的能量印记，梅斯菲特推断她才是纪元轮转、世纪长廊、两大意识的真正设计者。五人前往已被改成实验设施的天堂岛与她对峙；普瑞赛斯把爆炎「还原成愿望加工前的物质」，一个响指「抹掉」五人，但五人其实是愿望投影，真身藏在创生机心脏里。范德沙尔的影像记录揭开她的过去：普瑞拉斯之死、偷取不明物质、孤岛推导公式却无法复活他。</td><td data-label="世界推进（前 → 后）"><strong>普瑞赛斯从幕后走到台前</strong>，基源与愿望反面被她回收；环宇宙只能「把门关上」，进入她所说的「下半阶段」；五人确认自己只是她眼中的「堵塞变量」。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>终末十 我心如我</strong></td><td data-label="故事内时间">普瑞赛斯离开后整整一个月</td><td data-label="事件内容">梅斯菲特把自己关在天堂岛实验室一个月，逐帧解析原始推导，却无法复现「物质通过愿望转化为力量」。范德沙尔指出公式外有「认知滤网」，只筛选能认清自己真实愿望的继承者。五人来希城聚餐，偶遇普瑞赛斯被永生编译的父母——他们活了几十个世纪，只想告诉女儿「你是我们的骄傲」。梅斯菲特由此回答滤网：普瑞赛斯是爱、恨、愧疚、执念并存的完整自己；滤网解开，全息影像显示普瑞拉斯当年触碰不明物质是为了挽回妹妹。普瑞赛斯随即出现，承认滤网只是幌子，已带走真正公式、两块石头和投敌的骰子，并给五人一个月。</td><td data-label="世界推进（前 → 后）">普瑞赛斯<strong>带走力量诞生公式、基源、倒影和骰子</strong>，环宇宙进入一个月末日倒计时；五人从「防守者」转为「写歌应战」，主动权彻底落到她手里。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>终末十一 末世三十日</strong></td><td data-label="故事内时间">一个月倒计时，按周推进</td><td data-label="事件内容">第一周五人照常生活；第五天在雪山发现被她捏成人形的骰子、基源和倒影，受邀到小木屋玩狼人杀，普瑞赛斯承认自己循环听魔王曲。第二周基源和倒影用愿望投影袭击千星城，被守护升阶轻易拎起，证明他们不敢以本体来。第三周普瑞赛斯到控制塔做客、借用虚式悠星，看到以太之花时情绪低落。第四周五人在排练室写出一周的《天才》。末世降临、普瑞赛斯合成蜉蝣矩阵压制守护升阶时，范德沙尔用以太之花发射准备了一个月的「原始逆转存在子弹」，同时抹除她的投影与本体；她消散前回到航天城草地，对哥哥说「下辈子，教我推导公式吧」。</td><td data-label="世界推进（前 → 后）"><strong>普瑞赛斯被从投影到本体一并抹除</strong>，纪元轮转的创造者死亡；行星轨道恢复；五人背上「杀死一个还没被理解的天才」的不可逆结果。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>终末十二 晚宴的欢歌</strong></td><td data-label="故事内时间">末日结束一个月；撬石头一个月、跑模型一个月</td><td data-label="事件内容">五人撬了基源和倒影一个月，逼出普瑞赛斯藏在底层代码里的坐标；梅斯菲特又跑一个月模型，锁定普瑞拉斯的遗体在外太空实验室。抵达时只看到满屋手稿、空冷冻仓和一张「未完待续，prss」的纸条，随后收到署名「prls」的复活庆典邀请函。晚宴上，披着普瑞拉斯外形的「祝余」用不属于物质、愿望、终末、创生的第三意识力量弹开所有攻击，一刀贯穿梅斯菲特胸口；他自称是几十个世纪愿望与对魔王乐队怨恨的集合体，借普瑞拉斯遗体复活。祝余将杀和真时因普瑞拉斯的残留意志手抖。</td><td data-label="世界推进（前 → 后）"><strong>第三意识「祝余」登场并被暂时压制</strong>，普瑞拉斯的遗体被找回；普瑞赛斯的复活实验被判定为「半成品」；五人从「杀死普瑞赛斯的人」变成「替她完成实验的人」。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>终末十三 环宇宙</strong></td><td data-label="故事内时间">接十二；实验室驻守一周，境界内两天</td><td data-label="事件内容">五人在外太空实验室驻守一周，梅斯菲特破译第三意识架构与分离祝余怨恨的方案；创生机和与我留下的四把枪与五把蝴蝶刀成为境界中的武器。进入境界后，马奎尔用加特林背叛，自称受害者的黑雾（第三意识完全体试验品）骗走文档并一刀贯穿梅斯菲特；守门的吴大卫假意认输，把小惠拽下深渊。平胜揭示普瑞拉斯是「超天才实验」的合成婴儿、遗体在核心区，用组织网络控制他；范德沙尔一枪轰飞平胜，平胜召唤终末系列反派数据投影后被击败、自尽。五人把普瑞拉斯体内的第三意识转入祝余，用「未尽之愿」能量球分别复活普瑞拉斯与普瑞赛斯。</td><td data-label="世界推进（前 → 后）"><strong>组织网络与「超天才实验」随平胜之死终结</strong>，普瑞拉斯与普瑞赛斯双双复活并定居千星城；环宇宙进入没有迫近反派的日常。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>终末十四 剧曲</strong></td><td data-label="故事内时间">与十三间隔未明确；剧院内三夜</td><td data-label="事件内容">五人在千星城同一时刻收到没有寄件人的信，只有一句「真正的热寂仍然会到来」；创生机、与我、辉夜姬、普瑞赛斯、普瑞拉斯收到同内容邮件。众人（连同普瑞赛斯兄妹、辉夜姬、黑雾、平胜）在一座暴雪封死的「剧院」境界中醒来，后台食物恰好够这些人活三周——像有人早订好了这出戏的时长。睡梦中与清醒中，创生机、普瑞赛斯与普瑞拉斯、辉夜姬、与我、黑雾先后无声死去，身上无伤；平胜大笑走入暴雪。梅斯菲特靠「自证记得太完美」识破假小惠，假小惠点杀爱丽丝、哲问、和真；续篇中平胜循勋章队标找回真小惠，梅斯菲特推出「热寂无自有物质、不能杀死容器小惠」，真小惠的便签本发光复活三人。</td><td data-label="世界推进（前 → 后）"><strong>自称「真正的热寂的意志」的存在第一次以实体登场</strong>（并非真热寂本体，身份待确认）；它被证实必须借他人身体、小惠是其唯一可用容器；除五人外全员遗忘这一夜；该存在未被消灭。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>终末十五 百鬼夜行</strong></td><td data-label="故事内时间">剧院之后半个月；境界内几天</td><td data-label="事件内容">五人把核心力量拆到最小单位刻进本能：小惠的指尖火、和真的「记录」动作、爱丽丝的微型次元斩、哲问的七色点、梅斯菲特的以太之花。被投入江户城境界后，接下「城主讨伐鬼王无名」的线：烧断白鬼婴的控制线、炸毁米努的无限列车车头、激怒武陟逼出鬼核、与一新死斗后钉穿沃崎额前那只眼。花都商人「墟空」以「无名／热寂」的身份现身（他是原初的计划造物，不是真热寂），指路「无敌深渊」下的无限城；在城中用舞台回放宇宙始末，揭穿「终末意识」只是普瑞赛斯造出的、用来收集愿望的<strong>假热寂程序</strong>。墟空以「回流」抽走五人记忆，五人几乎散成箱庭；爱丽丝口袋里的悬崖合照与 Zues 手势把他们拉回。五人合体把热寂压回第三层死亡一侧并落下结界。</td><td data-label="世界推进（前 → 后）"><strong>世纪轮回与「终末意识」的真相被揭穿</strong>；墟空重伤后被封在第三层死亡与现实之间；五人体内带着回流与物质愿望之力，这直接成为下一章崩解的病因。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>终末十六 卡俄斯</strong></td><td data-label="故事内时间">接十五「从虚空域回来后」；衰退期长度未明确</td><td data-label="事件内容">五人集体衰退：小惠没了斗志、爱丽丝走神、梅斯菲特漏掉基础参数、和真握不稳笔、哲问演讲卡壳；梅斯菲特判定他们吸收的是塔尔塔罗斯的回流，正在「融入第三层死亡本身」。卡俄斯被塔尔塔罗斯连到虚空域边界、正被五人体内的「无」吸引。出发前一天，五人各自留后手：爱丽丝写信分托基金会与家人、哲问交接市政、小惠托付赛丽艾、和真留信、梅斯菲特为范德沙尔打造维生戒指。进入卡俄斯后，依次遭遇「不可视／不可战／不可听／不可说／不可想」的虚无众神；黑土岛的三头犬其实是「不可想」，他们拍碎的是师傅、赛丽艾、父母、创生机、与我等最亲的人，五人把最爱的人从脑里删掉，最后只剩彼此。米努跳船喊「快跑」被墟空抹去；五人以「守护·共生的终点」吸尽卡俄斯的虚无，追墟空进入虚空域，两者互锁。</td><td data-label="世界推进（前 → 后）"><strong>卡俄斯被整座吞入体内</strong>，现实与卡俄斯、第三层死亡之间的门被永久封死；墟空与暗色空壳在虚空域互相抵消；<strong>魔王乐队作为五个「人」不复存在</strong>。</td></tr>
-</tbody></table></div>
-<h4>B 期·五年空白（终末十七 ～ 二十）</h4>
-<div class="table-wrap"><table>
-<thead><tr><th>篇章</th><th>故事内时间</th><th>事件内容</th><th>世界推进（前 → 后）</th></tr></thead><tbody>
-<tr class="tl-row"><td data-label="篇章"><strong>终末十七 普罗米修斯</strong></td><td data-label="故事内时间">卡俄斯之后约五年；创生机、与我均 23 岁</td><td data-label="事件内容">满月夜，创生机指上的维生戒指暴亮，范德沙尔从五年封印中醒转，自述梅斯菲特在转化成「暗色守护·共生」前一刻把她强制弹出、封进戒指。三人上五楼实验室，Star 8.0 以「我生你死，原始存在」为暗号启动，确认范德沙尔就是「原始存在」——环宇宙的最终防线，也是虚空域／自称热寂者一直在找的东西。三人进入大爆炸起点的祭坛，范德沙尔用原初创生撕开只容分子通过的裂缝，潜入虚空域；在尸海与神山之间遇到五人合成的「暗色守护·共生」，被「无量空处」重创，逃进旧剧院，又撞见正被追杀的墟空。墟空被暗日抹杀（后被梅斯菲特顺手捞出、复活成凡人，见 4.5），五人空壳在神山坐下不动，随后被虚空域拆回五个失忆的人、只认「给虚空域打工」，并追打三人；三人逃回祭坛，范德沙尔发现自己已继承两界封锁、本人就是「钥匙」。</td><td data-label="世界推进（前 → 后）">范德沙尔被揭示为<strong>原始存在、最终防线、两界钥匙</strong>；墟空死、五人被改造成失忆的虚空代理人；威胁从「虚空」变成「英雄本人」，攻守易位。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>终末十八 千星城伏击</strong></td><td data-label="故事内时间">接十七；完整一天</td><td data-label="事件内容">梅斯菲特用「意识渗透技术」造出五具代理身体，换脸取代号：赤牙（小惠）、青鸦（和真）、花见（爱丽丝）、灰角（哲问）、雾木（梅斯菲特），由虚空潜回现实。五人落在千星城六环，逛早市、吃面，身体不停漏出旧习惯；梅斯菲特探到控制塔内有「高维存在反应」，定「子时出发」。夜里五人钻通风管潜入控制塔，先停在创生机房间上方看她刷视频，又看与我画那幅五个人影的画，最后进五楼实验室触发警报。范德沙尔一眼叫出「梅斯菲特？」；梅斯菲特解析失败，五人合力把控制塔炸成废墟，范德沙尔用两道传送阵把创生机和与我送走，自己重伤。市民把五人当成恐怖分子，聚在废墟下高唱《回家》、喊「魔王乐队呢」。</td><td data-label="世界推进（前 → 后）"><strong>控制塔被毁</strong>，「英雄故居」不可逆地成了废墟；五人从虚空的空壳变成现实中的通缉恐怖分子；环宇宙被迫从「等英雄回来」转向「自己立墙」。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>终末十九 边界</strong></td><td data-label="故事内时间">紧接十八；五日+一夜</td><td data-label="事件内容">五人分散打工藏身：小惠五金店、和真便当店、爱丽丝花店、哲问书店、梅斯菲特守旅馆查数据；梅斯菲特确认「解析源」无法探测、对方技术超出数据库。环宇宙保卫队在三环成立，唐糖、凌月阳、普瑞赛斯、赛丽艾、天使基金会、007 宇宙等汇聚；普瑞赛斯逼问后获知五人真相，与范德沙尔结盟：她与范找「把存在还回去」的办法，创生机与我去做不亮身份的「旧锚」。旧关系不断漏出：爱丽丝遇小堇、和真被「雪旅篇」预告片触发剧痛、小惠考出特级魔法师并与赛丽艾切磋、哲问遇小满。五人夜袭防卫队研究所，爱丽丝与哲问潜入主控台插 U 盘窃坐标；撤退后，普瑞赛斯与范德沙尔用「原初存在立场」把五人困在废弃仓库，创生机摊开旧照片喊话，五人刚松动就被体内虚无抹掉；梅斯菲特反手取走范德沙尔心口的「钥匙」。</td><td data-label="世界推进（前 → 后）">范德沙尔失去<strong>两界钥匙</strong>，三人组底牌尽失；五人的代理线路被弃、真身回神山静坐，虚空域大门即将全开。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>终末二十 末日</strong></td><td data-label="故事内时间">紧接十九；主线一天，之后跳到半个月</td><td data-label="事件内容">虚空域大门彻底裂开，「无」逐层抹掉星辰与人，普瑞赛斯在范德沙尔眼前透明、蒸发，只留一句「别怪自己」。范德沙尔把创生机、与我留在浓度尚可支撑的位置，独自爬向神山；将散尽时对梅斯菲特比出「Y」。爱丽丝比 Y、小惠比 X、和真与哲问比 Z，梅斯菲特被和真一句「小梅，要不你也选一个」逼着也比了 Y，并说出「Zues」；范德沙尔按「原始回归法则」化作尘埃流回梅斯菲特心脏。梅斯菲特成为「无主天光」，五人在量子态中恢复全部记忆，合体为「无主天光·守护·共生」，锁死大门，一炮把旧壳轰回虚空；梅斯菲特「反编译」虚无，把楼、街、人、鸟树河风全部写回。半个月后在数据空间唤醒范德沙尔，五人挖掉自己的五座衣冠冢、拍新合照。</td><td data-label="世界推进（前 → 后）"><strong>五人变回本人并获得「无主天光」新形态</strong>；虚空域被关门、这一轮假热寂路线终结（真热寂仍未登场），世界复原；范德沙尔不再作为独立个体存在，只作为梅斯菲特体内的意识回归。</td></tr>
-</tbody></table></div>
-<h4>C 期·第一因（终末二十一 ～ 二十九）</h4>
-<div class="table-wrap"><table>
-<thead><tr><th>篇章</th><th>故事内时间</th><th>事件内容</th><th>世界推进（前 → 后）</th></tr></thead><tbody>
-<tr class="tl-row"><td data-label="篇章"><strong>终末二十一 第五届挑战赛</strong></td><td data-label="故事内时间">五人归来后；赛程数日，正文在决赛中断</td><td data-label="事件内容">赛前梅斯菲特在数据空间向范德沙尔推演「对立统一」：当万众欢呼把「存在」推到极值，只要有人点一把火，就能在极值前加负号，翻成「虚无极值」；她判定有人在等第五届开赛「像在等一场最盛大的献祭」。第五届在雪之城时空广场开幕，魔王乐队唱《新世界》；八强梅斯菲特胜普瑞赛斯、与我胜创生机、小惠胜爱丽丝、哲问胜和真；半决赛梅斯菲特胜与我、小惠胜哲问。决赛「梅斯菲特 vs 小惠」切入虚空态，其实是两人故意设局、用「存在的极值」引出虚空域。裂口张开时，五个与千星城伏击篇恐怖分子一模一样的旧影出现在舞台中央，为首者当众问梅斯菲特「你为什么总那么自信」。</td><td data-label="世界推进（前 → 后）">第五届<strong>冠军未产生</strong>，决赛被「旧案真相」当场打断；魔王乐队从英雄被推到「审判席」边缘；虚空域被引出，英雄叙事发生不可逆的动摇。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>终末二十二 群星</strong></td><td data-label="故事内时间">接二十一「那一夜」；第二天全城认知干扰</td><td data-label="事件内容">群星铺满彼之界当夜，神山上的死星从内部裂开，掉出一个与幼年梅斯菲特一模一样的小女孩；第二天，整个彼之界陷入认知干扰，所有人把别人看成扭曲怪物、把话语听成噪声。梅斯菲特判定这是把现实改写成「量子态」，五人因存在方式不同不受影响，封印入口后以虚无态进入虚空域，在星河大殿见到自称「真正的梅斯菲特·隐德来希」的小女孩。她把五人分别按进各自记忆：和真的废弃天文台、小惠的高考前夜、爱丽丝的十六岁离宫、哲问的月光祭坛、梅斯菲特六岁的山坡，逐一追问「星空意味着什么」。小女孩长大为「群星」，宣称要「全员量子态」的平衡；五人放弃思考、只凭本能合击，使原初存在「宕机」，小惠一脚踢飞群星。</td><td data-label="世界推进（前 → 后）"><strong>原初存在与虚空域被暂时封进昏睡的群星体内</strong>，现实与虚空重新分开；五人失去量子态、无主天光等力量；梅斯菲特确认自己六岁曾与原初做交易、亲手切出「群星」这一半。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>终末二十三 存在陨落</strong></td><td data-label="故事内时间">接二十二；闭门一天，之后半年</td><td data-label="事件内容">梅斯菲特把自己锁在房间一天，第二天宣布「我要拆了原初存在」，理由是「我六岁那年它切了我一刀」。她独自去意识研究所请普瑞赛斯合作；普瑞赛斯指出「拆了之后虚空域没有制衡」，要求建立新规则替代，两人第一次真正联手。普瑞赛斯在虚空域底部搭新规则架构，梅斯菲特进入原初内部逐条拆定义权；拆到最后一条核心线时，看见上面写着「我只是想看看，有里能不能长出无」，她没有拆，而是覆写成「可以。但不是用你这种方式」，原初解体为一段注释。新架构命名为「梅斯菲特—普瑞赛斯存在方程式」，无中心、放养式运行。群星醒来，失去读心能力，留字离开去过普通生活；梅斯菲特在天台崩溃大哭。</td><td data-label="世界推进（前 → 后）"><strong>原初存在不再是统治性意志</strong>，只剩一段可被覆写的注释；宇宙改由无中心的新规则运转；群星成为独立的普通人离开；五人恢复力量。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>终末二十四 神祇</strong></td><td data-label="故事内时间">接二十三；三天准备、第四天抵达</td><td data-label="事件内容">逆时（启明）闯入梅斯菲特的数据空间，重伤范德沙尔，声称要「收回」原初当年交给梅斯菲特的力量，并传话「祂问你什么时候准备好回答那个问题」。原初直接向五人发声，给出坐标「神山之上的星河大殿」和七个字「有、无、生、死、时、空、理」。三天准备后，五人在星河大殿见到逆时和另外四名候选者；原初让五个罪人跪拜，逐一放映他们的人生：启明（时间基底，杀普瑞拉斯）、嗜生（生命基底）、裂空（空间基底）、亵死（死亡基底）、悖理（理之基底）。原初自白：神圣规划是为了在热寂前找到「第一因」（「吾为何诞生于虚无」），五大权柄分离给五罪人代理；群星的答案不足以回答；祂承认「时日已不多」。梅斯菲特判断祂「诚实过头」、故意露出核心，示意小惠以量子爆炎轰击，五人合体打趴五罪人，原初受伤后收回罪人。</td><td data-label="世界推进（前 → 后）"><strong>原初存在第一次被真正打伤</strong>，双方从「考察、展示」转入公开战争；五大基底与「第一因、热寂倒计时」全部曝光；五人确认自己是第五批、也是最后一批候选者。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>终末二十五 我的诞生</strong></td><td data-label="故事内时间">与二十四间隔未明确；朝圣之路约一天；后日谈四天</td><td data-label="事件内容">原初把魔王乐队视为求解之路上的障碍，以「做客」名义把五人引进幻之界「朝圣诞生之路」；五人全票决定赴约，梅斯菲特把梅普核心方程式留给普瑞赛斯保管，自己去做诱饵。朝圣路上，爱丽丝在生之河唱醒嗜生，小惠烧掉死之城让亵死选择死亡，五人在时光小卖部演完启明「没拿剑的一生」使他放手，爱丽丝在空之崖走出路解放裂空，梅斯菲特在理之殿逼悖理承认自己。到原初圣堂，原初坦白这条路不是复活而是「蓄能＋回收」：五大基底已回体内，祂已成完整形态，并打开「我的诞生」记忆洪流。五人合体吸收被原初丢弃的记忆，反将「我的诞生之地」封印，把原初锁在自己的诞生之外；爱丽丝私下把四名候选者复活到现实的花之界。</td><td data-label="世界推进（前 → 后）"><strong>原初拿回五大基底、成为完整形态</strong>，但他的「我的诞生」仿真环境被封印，再也无法投射到现实；五罪人全部放手或解脱，神圣规划的五个锚点失效；五人全员回家，原初留下「一定一定会回来」。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>终末二十六 朝圣者</strong></td><td data-label="故事内时间">与二十五间隔未明确；Star 6.0 发布后三天</td><td data-label="事件内容">梅斯菲特向全环宇宙发布 Star 6.0，同时优化电力、机器人导航和代码写作，注册用户冲到两万亿；她却在底层发现一行自己没写过的代码。原初借 Star 终端留言「你们好。魔王乐队。」，随即操纵无人驾驶和机器人攻击人类；和真用无主天光·逆转时空把 Star 上线以来的伤亡全部逆转。原初要求交出梅普方程式，小梅判断它要的是让五人自己关掉 Star 或把 Star 变成武器，于是决定把 Star 底层逻辑整体换成梅普。五人合体把原初种下的「种子」剥离并封入空境界；Star 停机三天，小梅独自重写，Star 6.0 以梅普为底层重新上线。</td><td data-label="世界推进（前 → 后）"><strong>Star 6.0 成为全环宇宙两万亿用户的日常基础设施</strong>，底层被换成梅普；原初借终端伸出的「手」被拔掉；伤亡被逆转，秩序恢复。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>终末二十七 圣女</strong></td><td data-label="故事内时间">与二十六间隔未明确；路过在千星城几周</td><td data-label="事件内容">被封印在「我的诞生」里的本体，把意识顺着理想之国的残念联系送出去，在理想之国获得一具人身，第一次被叫「姐姐」、第一次吃甜糕、第一次被猫亲近。祂离开理想之国进入千星城，偶遇爱丽丝；爱丽丝请她吃面、带她向陈阿婆租房、给她买终端，并在终端上替她写下名字「路过」。路过用虚空域残余编出三枚金币付房租，开始刷短视频、为菜市场老奶奶省两块钱而笑，也开始想「如果」而不是只想「为什么」。</td><td data-label="世界推进（前 → 后）"><strong>原初的残念以「路过」的人类身份留在千星城</strong>，有了住处、终端、朋友和工作，成为独立于本体的存在；封印「只锁力量、不锁残念」的漏洞被暴露。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>终末二十八 神格</strong></td><td data-label="故事内时间">接二十七；一夜到次日；路过已生活两个多月</td><td data-label="事件内容">路过梦见本体以「你已无用／你不再是我」为由一刀贯穿她；她痛到濒死，醒来却毫发无伤，原初之梦剑替她拔掉了伤口里的冷意。梅斯菲特发现封印是从内部被精准推开的，原初已逃走；她带四人去问路过，路过说已感觉不到同源的那根线，梅斯菲特判断不是她干的，并决定不主动追，因为没有梅普的原初无法完成「我的诞生」全拓展。路过代入本体思维，推断祂会去天堂找拓扑意志系统；五人前往天堂，天堂五魂起初拒绝，直到路过被认出是「尊主」才放行；在纯白之塔，拓扑意志系统已被本体启动，祂捞走大部分权柄、恢复实力，五人围堵时被祂用空间权柄逃走。</td><td data-label="世界推进（前 → 后）"><strong>原初借天堂的拓扑意志系统捞回大部分五大权柄、恢复完整实力后逃走</strong>，封印事实上失效；五人改为等祂露核心；路过彻底接受自己不再是本体。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>终末二十九 第一因决战</strong></td><td data-label="故事内时间">紧接二十八；战斗未给具体天数</td><td data-label="事件内容">普瑞赛斯报告梅普核心式从心之空间被盗，梅斯菲特判断偷者不是原初本体，而是当年救走路过、破开封印的「更底层」存在——剑中那些没从「无」里挤出来的「弃子」。原初之梦剑开口，承认自己是「原初的原初」、是所有没被选中的可能，并把梅普方程式推给路过，要她杀死本体、让它们出去；路过识破它们只是等她累到想死。本体赶到夺走方程式，随即被远处一记无主天光·爆炎＋次元斩＋时与贯穿胸口；祂翻转世界、全拓展「我的诞生」，把环宇宙一层层抹回诞生前，与我、创生机在假宇宙中被抹掉。梅斯菲特揭穿这是她用本体规则造的假宇宙，真环宇宙未毁；五人此时单体皆达原初＋虚空域级，小惠赤手夺刃、把本体打服。本体在圣池承认「我的诞生就是竞争」，不挡路过的剑，说「你是真正的我」，化为光尘把力量还给路过；梅斯菲特封死剑中弃子。</td><td data-label="世界推进（前 → 后）"><strong>原初本体死亡、力量回归路过</strong>，路过变回原初；剑中「弃子」被封印，梅普方程式不再构成威胁；真环宇宙完好，魔王乐队五人全员存活。</td></tr>
-</tbody></table></div>
+<blockquote>
+<p>终末系列的时间不是一条直线：终末二与三是同一战役的两次记述，终末六是童年倒叙，死亡常被程序轮转创生逆转。下表按<strong>故事内先后</strong>排，不按卷内编号机械排列。</p>
+</blockquote>
+</section>
+<section>
+<h4 id="A-期-连环危机-终末一-十六">A 期·连环危机（终末一 ～ 十六）</h4>
+<article><div class="meta"><b><strong>终末一 维度战记</strong></b> 轮转篇之后；章内约一夜</div><div>梅斯菲特在荒地发现被高维压扁的二维残影，率队入「无我之境」。五人依次破一维炼狱、二维地狱、三维天堂，靠三个小卖部换补给；在高维王座整夜记录维度之主抬手前晶面先亮的破绽，趁意识归位的零点几秒把五道副宇宙意识灌给被锁的创生机，砸开维度之锁。维度之主是熵增中湮灭的自由意志遗骸，被「重新编译」而非杀死。</div><div class="outcome">维度之主退场，高维王座由魔王乐队接管；五人从「救世主」变为<strong>维度守护者</strong>，创生机重获自由。</div></article>
+<article><div class="meta"><b><strong>终末二 与我</strong></b> 与一间隔未明确；全篇约数日</div><div>梅斯菲特发现一个恒不为零、不可定位的「常数」，清晨被白发红瞳少女以神剑抵喉，选择隐瞒；带全队赴 006 音乐海岛演出。暗、厄琉斯、拉达、时与、维度之主组成的乐队出现，观众化为粒子，环宇宙瞬间热寂。五人吞熵增粒子，连过五山、击败四实例，在高维王座被主终末意识杀死；范德沙尔用恐惧备份复活他们并重创终末意识。回塔后创生机被寄生、持菜刀袭击，梅斯菲特切除寄生体、植入新容器「与我」。</div><div class="outcome">环宇宙被重启；五人活着回家并多了一个妹妹「与我」；终末意识从外部大敌变成<strong>体内残渣</strong>。</div></article>
+<article><div class="meta"><b><strong>终末三 真理</strong></b> 与二为同一串事件的重述与续写</div><div>从常数事件重讲海岛热寂、五山四实例、高维王座全灭；续写终末意识逃入创生机体内、次日持刀袭击。梅斯菲特确认「常数」就是寄生在自由意志本体里的熵增。终末意识改为蛊惑普通人、赐予熵增之力，千星城、来希城、光之城、红魔村、公国全面失序，五人被辱骂、躲进地下室。梅斯菲特按下虚式悠星、把自己变成写着「kill me」的代码矩阵，四人拒绝执行将她剥离，完整版程序轮转创生启动。</div><div class="outcome">终末意识的「蛊惑群众」路线破产，环宇宙秩序重建；<strong>梅斯菲特掌握完整版程序轮转创生</strong>，但五人因强制戒断失去部分民心。</div></article>
+<article><div class="meta"><b><strong>终末四 星河落尘</strong></b> 与三间隔未明确；主体一天</div><div>与我被终末意识最深处的古老残渣附身，晚饭时因夹溏心蛋的动作露出破绽。她抓走创生机遁入熵增空间；五人追入，被迫在剧院观看《星河落尘》：落尘在热寂中失去妻女，被改造成收割各世纪的先锋，因嫉恨「与我」夺取她的身体，反被日常记忆同化。守护形态苦战，与我以主终末意识权限喝停粒子；落尘以「星河」之名与家人团聚。</div><div class="outcome">终末意识失去最古老的执行者落尘，主体能量进一步削弱；<strong>与我确认「家」的归属</strong>；环宇宙再次重启。</div></article>
+<article><div class="meta"><b><strong>终末五 纪元</strong></b> 游戏上线后某日</div><div>环宇宙游戏委员会请梅斯菲特制作全沉浸游戏《环宇宙·新纪元》，模拟宇宙的骰子被盗、植入为游戏核心；模拟宇宙苏醒，计划取代现世纪、让所有人忘记五人。骰子附身与我被创生机踹出；五人戴头盔进游戏，成了咖啡师、分析师、美甲师、图书管理员、收银员，靠画展、论文、代号和便签证明身份却被当成 coser。中央广场开演唱会唤醒玩家，随即熵增裂缝降临、玩家痛觉真实。与我被遗民怨恨压垮，召旧敌技能重创守护形态，又亲手贯穿它，道歉后走入裂缝消散；范德沙尔扣下扳机替她解脱。</div><div class="outcome">世纪重启、玩家复活，但<strong>与我死亡且不可复活</strong>——全篇最不可逆的损失，五人第一次真正失去家人。</div></article>
+<article><div class="meta"><b><strong>终末六 童年</strong></b> 童年倒叙；框架时间在终末五之后</div><div>幼小的与我被暗灰色人影送到天堂岛，交给五个戴面具的「家人」，在十灾中受虐：血湖、蛙、虱、蝇、畜疫、疮、冰雹火、蝗、黑暗、长子之死。五个面具人逐一死亡并留下东西：齿轮人用数字 33550336 留下千星城坐标，日月人用命换来「喜」，天使人饿死，骑士人撕下面具化为圣明灯，恶魔人逼她用自己的手杀死自己。她吃下最后一道「喜」，发现暗灰色人影是替她承受十灾的幼小自己；小小我答应十年后醒来。</div><div class="outcome"><strong>天堂岛五个面具人全灭</strong>，终末意识驯化与我的机制终结；小与我在她体内沉睡、约定十年后醒来；家庭关系修复。</div></article>
+<article><div class="meta"><b><strong>终末七 湖底心流</strong></b> 与六间隔未明确；一天</div><div>梅斯菲特从世纪守恒定律推出存在「最初的源物质」；骰子为找终末意识的秘密撬开终末湖屏障，厄琉斯与法修斯被湖底大手拖走。五人明知范德沙尔预言「你们一定会死在那里」，仍在临行前夜带上有我之剑出发，进入有五幅壁画的遗迹大殿，先后进入第一、第二世纪：银河护卫队只是被基源用「下世纪船票」收买的演员，宴会厅是基源把宾客当菜单的餐厅；基源承认自己是纪元轮转的制造者。五人佯装中计、被从存在层面删除，范德沙尔用恐惧备份把躯体拖回、自己化为粒子；创生机替与我挡下致命一击，终末与宇宙意识融合成与我共生，守护形态与共生形态联手把基源锁进核心编译域。</div><div class="outcome"><strong>物质基源被永久锁进程序轮转创生核心编译域</strong>；「最初的源物质」被确认存在；范德沙尔失去实体，只剩数据空间中的恐惧备份。</div></article>
+<article><div class="meta"><b><strong>终末八 愿望倒影</strong></b> 基源被封印之后；间隔未明确</div><div>基源的愿望反面在万界如是大殿苏醒——它来自基源获胜、吞噬所有愿望的 if 线，因嫉妒现实线而召唤养伤的法修斯和厄琉斯，赐予反愿望之力。两人删除终末湖守护坚盾，穿过五座墓碑和世纪长廊报信；反面释放无数 if 线的愿望反面涌入环宇宙，发动正反愿望逆转，让无数人变成「从未被选择的自己」，创生机和与我分别变成辉夜姬与终极兵器。两个妹妹融合为与我共生，在战斗中不硬抗怨恨而是接住怨恨，击穿基源反面核心；梅斯菲特用物质编译分离两块石头。</div><div class="outcome">基源本体与愿望反面被更厚的封印锁死，<strong>正反愿望逆转被永久禁止</strong>；两个妹妹的「共生」形态首次实战成型。</div></article>
+<article><div class="meta"><b><strong>终末九 天堂岛</strong></b> 与八间隔未明确；第六座墓碑出现与两名囚犯消失同日</div><div>与我带创生机、梅斯菲特、和真回天堂岛扫墓，发现枯树下多出第六座墓碑，碑文「活着以及未完待续」，落款普瑞赛斯；同一天，心之空间里基源和愿望反面在封印完好时消失。爱丽丝识别出普瑞赛斯的能量印记，梅斯菲特推断她才是纪元轮转、世纪长廊、两大意识的真正设计者。五人前往已被改成实验设施的天堂岛与她对峙；普瑞赛斯把爆炎「还原成愿望加工前的物质」，一个响指「抹掉」五人，但五人其实是愿望投影，真身藏在创生机心脏里。范德沙尔的影像记录揭开她的过去：普瑞拉斯之死、偷取不明物质、孤岛推导公式却无法复活他。</div><div class="outcome"><strong>普瑞赛斯从幕后走到台前</strong>，基源与愿望反面被她回收；环宇宙只能「把门关上」，进入她所说的「下半阶段」；五人确认自己只是她眼中的「堵塞变量」。</div></article>
+<article><div class="meta"><b><strong>终末十 我心如我</strong></b> 普瑞赛斯离开后整整一个月</div><div>梅斯菲特把自己关在天堂岛实验室一个月，逐帧解析原始推导，却无法复现「物质通过愿望转化为力量」。范德沙尔指出公式外有「认知滤网」，只筛选能认清自己真实愿望的继承者。五人来希城聚餐，偶遇普瑞赛斯被永生编译的父母——他们活了几十个世纪，只想告诉女儿「你是我们的骄傲」。梅斯菲特由此回答滤网：普瑞赛斯是爱、恨、愧疚、执念并存的完整自己；滤网解开，全息影像显示普瑞拉斯当年触碰不明物质是为了挽回妹妹。普瑞赛斯随即出现，承认滤网只是幌子，已带走真正公式、两块石头和投敌的骰子，并给五人一个月。</div><div class="outcome">普瑞赛斯<strong>带走力量诞生公式、基源、倒影和骰子</strong>，环宇宙进入一个月末日倒计时；五人从「防守者」转为「写歌应战」，主动权彻底落到她手里。</div></article>
+<article><div class="meta"><b><strong>终末十一 末世三十日</strong></b> 一个月倒计时，按周推进</div><div>第一周五人照常生活；第五天在雪山发现被她捏成人形的骰子、基源和倒影，受邀到小木屋玩狼人杀，普瑞赛斯承认自己循环听魔王曲。第二周基源和倒影用愿望投影袭击千星城，被守护升阶轻易拎起，证明他们不敢以本体来。第三周普瑞赛斯到控制塔做客、借用虚式悠星，看到以太之花时情绪低落。第四周五人在排练室写出一周的《天才》。末世降临、普瑞赛斯合成蜉蝣矩阵压制守护升阶时，范德沙尔用以太之花发射准备了一个月的「原始逆转存在子弹」，同时抹除她的投影与本体；她消散前回到航天城草地，对哥哥说「下辈子，教我推导公式吧」。</div><div class="outcome"><strong>普瑞赛斯被从投影到本体一并抹除</strong>，纪元轮转的创造者死亡；行星轨道恢复；五人背上「杀死一个还没被理解的天才」的不可逆结果。</div></article>
+<article><div class="meta"><b><strong>终末十二 晚宴的欢歌</strong></b> 末日结束一个月；撬石头一个月、跑模型一个月</div><div>五人撬了基源和倒影一个月，逼出普瑞赛斯藏在底层代码里的坐标；梅斯菲特又跑一个月模型，锁定普瑞拉斯的遗体在外太空实验室。抵达时只看到满屋手稿、空冷冻仓和一张「未完待续，prss」的纸条，随后收到署名「prls」的复活庆典邀请函。晚宴上，披着普瑞拉斯外形的「祝余」用不属于物质、愿望、终末、创生的第三意识力量弹开所有攻击，一刀贯穿梅斯菲特胸口；他自称是几十个世纪愿望与对魔王乐队怨恨的集合体，借普瑞拉斯遗体复活。祝余将杀和真时因普瑞拉斯的残留意志手抖。</div><div class="outcome"><strong>第三意识「祝余」登场并被暂时压制</strong>，普瑞拉斯的遗体被找回；普瑞赛斯的复活实验被判定为「半成品」；五人从「杀死普瑞赛斯的人」变成「替她完成实验的人」。</div></article>
+<article><div class="meta"><b><strong>终末十三 环宇宙</strong></b> 接十二；实验室驻守一周，境界内两天</div><div>五人在外太空实验室驻守一周，梅斯菲特破译第三意识架构与分离祝余怨恨的方案；创生机和与我留下的四把枪与五把蝴蝶刀成为境界中的武器。进入境界后，马奎尔用加特林背叛，自称受害者的黑雾（第三意识完全体试验品）骗走文档并一刀贯穿梅斯菲特；守门的吴大卫假意认输，把小惠拽下深渊。平胜揭示普瑞拉斯是「超天才实验」的合成婴儿、遗体在核心区，用组织网络控制他；范德沙尔一枪轰飞平胜，平胜召唤终末系列反派数据投影后被击败、自尽。五人把普瑞拉斯体内的第三意识转入祝余，用「未尽之愿」能量球分别复活普瑞拉斯与普瑞赛斯。</div><div class="outcome"><strong>组织网络与「超天才实验」随平胜之死终结</strong>，普瑞拉斯与普瑞赛斯双双复活并定居千星城；环宇宙进入没有迫近反派的日常。</div></article>
+<article><div class="meta"><b><strong>终末十四 剧曲</strong></b> 与十三间隔未明确；剧院内三夜</div><div>五人在千星城同一时刻收到没有寄件人的信，只有一句「真正的热寂仍然会到来」；创生机、与我、辉夜姬、普瑞赛斯、普瑞拉斯收到同内容邮件。众人（连同普瑞赛斯兄妹、辉夜姬、黑雾、平胜）在一座暴雪封死的「剧院」境界中醒来，后台食物恰好够这些人活三周——像有人早订好了这出戏的时长。睡梦中与清醒中，创生机、普瑞赛斯与普瑞拉斯、辉夜姬、与我、黑雾先后无声死去，身上无伤；平胜大笑走入暴雪。梅斯菲特靠「自证记得太完美」识破假小惠，假小惠点杀爱丽丝、哲问、和真；续篇中平胜循勋章队标找回真小惠，梅斯菲特推出「热寂无自有物质、不能杀死容器小惠」，真小惠的便签本发光复活三人。</div><div class="outcome"><strong>自称「真正的热寂的意志」的存在第一次以实体登场</strong>（并非真热寂本体，身份待确认）；它被证实必须借他人身体、小惠是其唯一可用容器；除五人外全员遗忘这一夜；该存在未被消灭。</div></article>
+<article><div class="meta"><b><strong>终末十五 百鬼夜行</strong></b> 剧院之后半个月；境界内几天</div><div>五人把核心力量拆到最小单位刻进本能：小惠的指尖火、和真的「记录」动作、爱丽丝的微型次元斩、哲问的七色点、梅斯菲特的以太之花。被投入江户城境界后，接下「城主讨伐鬼王无名」的线：烧断白鬼婴的控制线、炸毁米努的无限列车车头、激怒武陟逼出鬼核、与一新死斗后钉穿沃崎额前那只眼。花都商人「墟空」以「无名／热寂」的身份现身（他是原初的计划造物，不是真热寂），指路「无敌深渊」下的无限城；在城中用舞台回放宇宙始末，揭穿「终末意识」只是普瑞赛斯造出的、用来收集愿望的<strong>假热寂程序</strong>。墟空以「回流」抽走五人记忆，五人几乎散成箱庭；爱丽丝口袋里的悬崖合照与 Zues 手势把他们拉回。五人合体把热寂压回第三层死亡一侧并落下结界。</div><div class="outcome"><strong>世纪轮回与「终末意识」的真相被揭穿</strong>；墟空重伤后被封在第三层死亡与现实之间；五人体内带着回流与物质愿望之力，这直接成为下一章崩解的病因。</div></article>
+<article><div class="meta"><b><strong>终末十六 卡俄斯</strong></b> 接十五「从虚空域回来后」；衰退期长度未明确</div><div>五人集体衰退：小惠没了斗志、爱丽丝走神、梅斯菲特漏掉基础参数、和真握不稳笔、哲问演讲卡壳；梅斯菲特判定他们吸收的是塔尔塔罗斯的回流，正在「融入第三层死亡本身」。卡俄斯被塔尔塔罗斯连到虚空域边界、正被五人体内的「无」吸引。出发前一天，五人各自留后手：爱丽丝写信分托基金会与家人、哲问交接市政、小惠托付赛丽艾、和真留信、梅斯菲特为范德沙尔打造维生戒指。进入卡俄斯后，依次遭遇「不可视／不可战／不可听／不可说／不可想」的虚无众神；黑土岛的三头犬其实是「不可想」，他们拍碎的是师傅、赛丽艾、父母、创生机、与我等最亲的人，五人把最爱的人从脑里删掉，最后只剩彼此。米努跳船喊「快跑」被墟空抹去；五人以「守护·共生的终点」吸尽卡俄斯的虚无，追墟空进入虚空域，两者互锁。</div><div class="outcome"><strong>卡俄斯被整座吞入体内</strong>，现实与卡俄斯、第三层死亡之间的门被永久封死；墟空与暗色空壳在虚空域互相抵消；<strong>魔王乐队作为五个「人」不复存在</strong>。</div></article>
+</section>
+<section>
+<h4 id="B-期-五年空白-终末十七-二十">B 期·五年空白（终末十七 ～ 二十）</h4>
+<article><div class="meta"><b><strong>终末十七 普罗米修斯</strong></b> 卡俄斯之后约五年；创生机、与我均 23 岁</div><div>满月夜，创生机指上的维生戒指暴亮，范德沙尔从五年封印中醒转，自述梅斯菲特在转化成「暗色守护·共生」前一刻把她强制弹出、封进戒指。三人上五楼实验室，Star 8.0 以「我生你死，原始存在」为暗号启动，确认范德沙尔就是「原始存在」——环宇宙的最终防线，也是虚空域／自称热寂者一直在找的东西。三人进入大爆炸起点的祭坛，范德沙尔用原初创生撕开只容分子通过的裂缝，潜入虚空域；在尸海与神山之间遇到五人合成的「暗色守护·共生」，被「无量空处」重创，逃进旧剧院，又撞见正被追杀的墟空。墟空被暗日抹杀（后被梅斯菲特顺手捞出、复活成凡人，见 4.5），五人空壳在神山坐下不动，随后被虚空域拆回五个失忆的人、只认「给虚空域打工」，并追打三人；三人逃回祭坛，范德沙尔发现自己已继承两界封锁、本人就是「钥匙」。</div><div class="outcome">范德沙尔被揭示为<strong>原始存在、最终防线、两界钥匙</strong>；墟空死、五人被改造成失忆的虚空代理人；威胁从「虚空」变成「英雄本人」，攻守易位。</div></article>
+<article><div class="meta"><b><strong>终末十八 千星城伏击</strong></b> 接十七；完整一天</div><div>梅斯菲特用「意识渗透技术」造出五具代理身体，换脸取代号：赤牙（小惠）、青鸦（和真）、花见（爱丽丝）、灰角（哲问）、雾木（梅斯菲特），由虚空潜回现实。五人落在千星城六环，逛早市、吃面，身体不停漏出旧习惯；梅斯菲特探到控制塔内有「高维存在反应」，定「子时出发」。夜里五人钻通风管潜入控制塔，先停在创生机房间上方看她刷视频，又看与我画那幅五个人影的画，最后进五楼实验室触发警报。范德沙尔一眼叫出「梅斯菲特？」；梅斯菲特解析失败，五人合力把控制塔炸成废墟，范德沙尔用两道传送阵把创生机和与我送走，自己重伤。市民把五人当成恐怖分子，聚在废墟下高唱《回家》、喊「魔王乐队呢」。</div><div class="outcome"><strong>控制塔被毁</strong>，「英雄故居」不可逆地成了废墟；五人从虚空的空壳变成现实中的通缉恐怖分子；环宇宙被迫从「等英雄回来」转向「自己立墙」。</div></article>
+<article><div class="meta"><b><strong>终末十九 边界</strong></b> 紧接十八；五日+一夜</div><div>五人分散打工藏身：小惠五金店、和真便当店、爱丽丝花店、哲问书店、梅斯菲特守旅馆查数据；梅斯菲特确认「解析源」无法探测、对方技术超出数据库。环宇宙保卫队在三环成立，唐糖、凌月阳、普瑞赛斯、赛丽艾、天使基金会、007 宇宙等汇聚；普瑞赛斯逼问后获知五人真相，与范德沙尔结盟：她与范找「把存在还回去」的办法，创生机与我去做不亮身份的「旧锚」。旧关系不断漏出：爱丽丝遇小堇、和真被「雪旅篇」预告片触发剧痛、小惠考出特级魔法师并与赛丽艾切磋、哲问遇小满。五人夜袭防卫队研究所，爱丽丝与哲问潜入主控台插 U 盘窃坐标；撤退后，普瑞赛斯与范德沙尔用「原初存在立场」把五人困在废弃仓库，创生机摊开旧照片喊话，五人刚松动就被体内虚无抹掉；梅斯菲特反手取走范德沙尔心口的「钥匙」。</div><div class="outcome">范德沙尔失去<strong>两界钥匙</strong>，三人组底牌尽失；五人的代理线路被弃、真身回神山静坐，虚空域大门即将全开。</div></article>
+<article><div class="meta"><b><strong>终末二十 末日</strong></b> 紧接十九；主线一天，之后跳到半个月</div><div>虚空域大门彻底裂开，「无」逐层抹掉星辰与人，普瑞赛斯在范德沙尔眼前透明、蒸发，只留一句「别怪自己」。范德沙尔把创生机、与我留在浓度尚可支撑的位置，独自爬向神山；将散尽时对梅斯菲特比出「Y」。爱丽丝比 Y、小惠比 X、和真与哲问比 Z，梅斯菲特被和真一句「小梅，要不你也选一个」逼着也比了 Y，并说出「Zues」；范德沙尔按「原始回归法则」化作尘埃流回梅斯菲特心脏。梅斯菲特成为「无主天光」，五人在量子态中恢复全部记忆，合体为「无主天光·守护·共生」，锁死大门，一炮把旧壳轰回虚空；梅斯菲特「反编译」虚无，把楼、街、人、鸟树河风全部写回。半个月后在数据空间唤醒范德沙尔，五人挖掉自己的五座衣冠冢、拍新合照。</div><div class="outcome"><strong>五人变回本人并获得「无主天光」新形态</strong>；虚空域被关门、这一轮假热寂路线终结（真热寂仍未登场），世界复原；范德沙尔不再作为独立个体存在，只作为梅斯菲特体内的意识回归。</div></article>
+</section>
+<section>
+<h4 id="C-期-第一因-终末二十一-二十九">C 期·第一因（终末二十一 ～ 二十九）</h4>
+<article><div class="meta"><b><strong>终末二十一 第五届挑战赛</strong></b> 五人归来后；赛程数日，正文在决赛中断</div><div>赛前梅斯菲特在数据空间向范德沙尔推演「对立统一」：当万众欢呼把「存在」推到极值，只要有人点一把火，就能在极值前加负号，翻成「虚无极值」；她判定有人在等第五届开赛「像在等一场最盛大的献祭」。第五届在雪之城时空广场开幕，魔王乐队唱《新世界》；八强梅斯菲特胜普瑞赛斯、与我胜创生机、小惠胜爱丽丝、哲问胜和真；半决赛梅斯菲特胜与我、小惠胜哲问。决赛「梅斯菲特 vs 小惠」切入虚空态，其实是两人故意设局、用「存在的极值」引出虚空域。裂口张开时，五个与千星城伏击篇恐怖分子一模一样的旧影出现在舞台中央，为首者当众问梅斯菲特「你为什么总那么自信」。</div><div class="outcome">第五届<strong>冠军未产生</strong>，决赛被「旧案真相」当场打断；魔王乐队从英雄被推到「审判席」边缘；虚空域被引出，英雄叙事发生不可逆的动摇。</div></article>
+<article><div class="meta"><b><strong>终末二十二 群星</strong></b> 接二十一「那一夜」；第二天全城认知干扰</div><div>群星铺满彼之界当夜，神山上的死星从内部裂开，掉出一个与幼年梅斯菲特一模一样的小女孩；第二天，整个彼之界陷入认知干扰，所有人把别人看成扭曲怪物、把话语听成噪声。梅斯菲特判定这是把现实改写成「量子态」，五人因存在方式不同不受影响，封印入口后以虚无态进入虚空域，在星河大殿见到自称「真正的梅斯菲特·隐德来希」的小女孩。她把五人分别按进各自记忆：和真的废弃天文台、小惠的高考前夜、爱丽丝的十六岁离宫、哲问的月光祭坛、梅斯菲特六岁的山坡，逐一追问「星空意味着什么」。小女孩长大为「群星」，宣称要「全员量子态」的平衡；五人放弃思考、只凭本能合击，使原初存在「宕机」，小惠一脚踢飞群星。</div><div class="outcome"><strong>原初存在与虚空域被暂时封进昏睡的群星体内</strong>，现实与虚空重新分开；五人失去量子态、无主天光等力量；梅斯菲特确认自己六岁曾与原初做交易、亲手切出「群星」这一半。</div></article>
+<article><div class="meta"><b><strong>终末二十三 存在陨落</strong></b> 接二十二；闭门一天，之后半年</div><div>梅斯菲特把自己锁在房间一天，第二天宣布「我要拆了原初存在」，理由是「我六岁那年它切了我一刀」。她独自去意识研究所请普瑞赛斯合作；普瑞赛斯指出「拆了之后虚空域没有制衡」，要求建立新规则替代，两人第一次真正联手。普瑞赛斯在虚空域底部搭新规则架构，梅斯菲特进入原初内部逐条拆定义权；拆到最后一条核心线时，看见上面写着「我只是想看看，有里能不能长出无」，她没有拆，而是覆写成「可以。但不是用你这种方式」，原初解体为一段注释。新架构命名为「梅斯菲特—普瑞赛斯存在方程式」，无中心、放养式运行。群星醒来，失去读心能力，留字离开去过普通生活；梅斯菲特在天台崩溃大哭。</div><div class="outcome"><strong>原初存在不再是统治性意志</strong>，只剩一段可被覆写的注释；宇宙改由无中心的新规则运转；群星成为独立的普通人离开；五人恢复力量。</div></article>
+<article><div class="meta"><b><strong>终末二十四 神祇</strong></b> 接二十三；三天准备、第四天抵达</div><div>逆时（启明）闯入梅斯菲特的数据空间，重伤范德沙尔，声称要「收回」原初当年交给梅斯菲特的力量，并传话「祂问你什么时候准备好回答那个问题」。原初直接向五人发声，给出坐标「神山之上的星河大殿」和七个字「有、无、生、死、时、空、理」。三天准备后，五人在星河大殿见到逆时和另外四名候选者；原初让五个罪人跪拜，逐一放映他们的人生：启明（时间基底，杀普瑞拉斯）、嗜生（生命基底）、裂空（空间基底）、亵死（死亡基底）、悖理（理之基底）。原初自白：神圣规划是为了在热寂前找到「第一因」（「吾为何诞生于虚无」），五大权柄分离给五罪人代理；群星的答案不足以回答；祂承认「时日已不多」。梅斯菲特判断祂「诚实过头」、故意露出核心，示意小惠以量子爆炎轰击，五人合体打趴五罪人，原初受伤后收回罪人。</div><div class="outcome"><strong>原初存在第一次被真正打伤</strong>，双方从「考察、展示」转入公开战争；五大基底与「第一因、热寂倒计时」全部曝光；五人确认自己是第五批、也是最后一批候选者。</div></article>
+<article><div class="meta"><b><strong>终末二十五 我的诞生</strong></b> 与二十四间隔未明确；朝圣之路约一天；后日谈四天</div><div>原初把魔王乐队视为求解之路上的障碍，以「做客」名义把五人引进幻之界「朝圣诞生之路」；五人全票决定赴约，梅斯菲特把梅普核心方程式留给普瑞赛斯保管，自己去做诱饵。朝圣路上，爱丽丝在生之河唱醒嗜生，小惠烧掉死之城让亵死选择死亡，五人在时光小卖部演完启明「没拿剑的一生」使他放手，爱丽丝在空之崖走出路解放裂空，梅斯菲特在理之殿逼悖理承认自己。到原初圣堂，原初坦白这条路不是复活而是「蓄能＋回收」：五大基底已回体内，祂已成完整形态，并打开「我的诞生」记忆洪流。五人合体吸收被原初丢弃的记忆，反将「我的诞生之地」封印，把原初锁在自己的诞生之外；爱丽丝私下把四名候选者复活到现实的花之界。</div><div class="outcome"><strong>原初拿回五大基底、成为完整形态</strong>，但他的「我的诞生」仿真环境被封印，再也无法投射到现实；五罪人全部放手或解脱，神圣规划的五个锚点失效；五人全员回家，原初留下「一定一定会回来」。</div></article>
+<article><div class="meta"><b><strong>终末二十六 朝圣者</strong></b> 与二十五间隔未明确；Star 6.0 发布后三天</div><div>梅斯菲特向全环宇宙发布 Star 6.0，同时优化电力、机器人导航和代码写作，注册用户冲到两万亿；她却在底层发现一行自己没写过的代码。原初借 Star 终端留言「你们好。魔王乐队。」，随即操纵无人驾驶和机器人攻击人类；和真用无主天光·逆转时空把 Star 上线以来的伤亡全部逆转。原初要求交出梅普方程式，小梅判断它要的是让五人自己关掉 Star 或把 Star 变成武器，于是决定把 Star 底层逻辑整体换成梅普。五人合体把原初种下的「种子」剥离并封入空境界；Star 停机三天，小梅独自重写，Star 6.0 以梅普为底层重新上线。</div><div class="outcome"><strong>Star 6.0 成为全环宇宙两万亿用户的日常基础设施</strong>，底层被换成梅普；原初借终端伸出的「手」被拔掉；伤亡被逆转，秩序恢复。</div></article>
+<article><div class="meta"><b><strong>终末二十七 圣女</strong></b> 与二十六间隔未明确；路过在千星城几周</div><div>被封印在「我的诞生」里的本体，把意识顺着理想之国的残念联系送出去，在理想之国获得一具人身，第一次被叫「姐姐」、第一次吃甜糕、第一次被猫亲近。祂离开理想之国进入千星城，偶遇爱丽丝；爱丽丝请她吃面、带她向陈阿婆租房、给她买终端，并在终端上替她写下名字「路过」。路过用虚空域残余编出三枚金币付房租，开始刷短视频、为菜市场老奶奶省两块钱而笑，也开始想「如果」而不是只想「为什么」。</div><div class="outcome"><strong>原初的残念以「路过」的人类身份留在千星城</strong>，有了住处、终端、朋友和工作，成为独立于本体的存在；封印「只锁力量、不锁残念」的漏洞被暴露。</div></article>
+<article><div class="meta"><b><strong>终末二十八 神格</strong></b> 接二十七；一夜到次日；路过已生活两个多月</div><div>路过梦见本体以「你已无用／你不再是我」为由一刀贯穿她；她痛到濒死，醒来却毫发无伤，原初之梦剑替她拔掉了伤口里的冷意。梅斯菲特发现封印是从内部被精准推开的，原初已逃走；她带四人去问路过，路过说已感觉不到同源的那根线，梅斯菲特判断不是她干的，并决定不主动追，因为没有梅普的原初无法完成「我的诞生」全拓展。路过代入本体思维，推断祂会去天堂找拓扑意志系统；五人前往天堂，天堂五魂起初拒绝，直到路过被认出是「尊主」才放行；在纯白之塔，拓扑意志系统已被本体启动，祂捞走大部分权柄、恢复实力，五人围堵时被祂用空间权柄逃走。</div><div class="outcome"><strong>原初借天堂的拓扑意志系统捞回大部分五大权柄、恢复完整实力后逃走</strong>，封印事实上失效；五人改为等祂露核心；路过彻底接受自己不再是本体。</div></article>
+<article><div class="meta"><b><strong>终末二十九 第一因决战</strong></b> 紧接二十八；战斗未给具体天数</div><div>普瑞赛斯报告梅普核心式从心之空间被盗，梅斯菲特判断偷者不是原初本体，而是当年救走路过、破开封印的「更底层」存在——剑中那些没从「无」里挤出来的「弃子」。原初之梦剑开口，承认自己是「原初的原初」、是所有没被选中的可能，并把梅普方程式推给路过，要她杀死本体、让它们出去；路过识破它们只是等她累到想死。本体赶到夺走方程式，随即被远处一记无主天光·爆炎＋次元斩＋时与贯穿胸口；祂翻转世界、全拓展「我的诞生」，把环宇宙一层层抹回诞生前，与我、创生机在假宇宙中被抹掉。梅斯菲特揭穿这是她用本体规则造的假宇宙，真环宇宙未毁；五人此时单体皆达原初＋虚空域级，小惠赤手夺刃、把本体打服。本体在圣池承认「我的诞生就是竞争」，不挡路过的剑，说「你是真正的我」，化为光尘把力量还给路过；梅斯菲特封死剑中弃子。</div><div class="outcome"><strong>原初本体死亡、力量回归路过</strong>，路过变回原初；剑中「弃子」被封印，梅普方程式不再构成威胁；真环宇宙完好，魔王乐队五人全员存活。</div></article>
 <p><strong>第三部分＝墟空计划的执行段</strong>（作者口径）：</p>
-<ul><li>原初不亲自下场，通过<strong>群星</strong>操控<strong>虚空域</strong>：让虚空域/热寂一步步逼近环宇宙。</li><li>剧曲：热寂「真正的到来」被预告；百鬼：墟空搭台；卡俄斯：虚空域边界被推开，五人自锁；群星：另一半现身，提出「全员量子态」；存在陨落：原初的注释被覆写。</li><li>群星不是纯反派：她是原初的<strong>工具兼答案候选</strong>，最后被梅斯菲特在群星篇击败/说服。</li></ul>
+<ul>
+<li>原初不亲自下场，通过<strong>群星</strong>操控<strong>虚空域</strong>：让虚空域/热寂一步步逼近环宇宙。</li>
+<li>剧曲：热寂「真正的到来」被预告；百鬼：墟空搭台；卡俄斯：虚空域边界被推开，五人自锁；群星：另一半现身，提出「全员量子态」；存在陨落：原初的注释被覆写。</li>
+<li>群星不是纯反派：她是原初的<strong>工具兼答案候选</strong>，最后被梅斯菲特在群星篇击败/说服。</li>
+</ul>
+</section>
+<section>
 <h3 id="4-5-终末之后-外传与后日谈">4.5 终末之后：外传与后日谈</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>篇章</th><th>故事内时间</th><th>事件内容</th><th>世界推进（前 → 后）</th></tr></thead><tbody>
-<tr class="tl-row"><td data-label="篇章"><strong>墟空梵星篇</strong></td><td data-label="故事内时间">五人从虚空域归来约四年后（文中「四年前就回来了」）</td><td data-label="事件内容">墟空在卡俄斯之后并没有彻底消失：梅斯菲特把米努从虚空域捞出来时「多抓了点东西」，把他一并复活成人类，丢在异宇宙工地搬砖。他遇到电影系学生梵星，帮她改剧本、画分镜，作品拿到同谐影视节大奖，两人到千星城领奖。颁奖礼上五人认出他，和真打响指暂停时间，六人在走廊里对话。他问「现在我算什么」，拒绝被同情，也拒绝再当敌人，最后选择「死刑缓期执行」——留在千星城，被小惠盯着。之后他与梵星合租七环，靠写言情剧本谋生，还清房租。结尾他对梵星说「我在等群星」。</td><td data-label="世界推进（前 → 后）">墟空从「被指派的热寂角色」变成千星城的普通居民，与魔王乐队达成「被盯着但活着」的停战；<strong>「群星」第一次被写成他的等待目标</strong>，成为终末之后的新引线。</td></tr>
-</tbody></table></div>
-<blockquote>这一篇同时补掉了一个正文没写的过程：卡俄斯篇里墟空看似被暗日抹杀，实际是被梅斯菲特顺手捞回、复活成凡人。终末十七表里「墟空被暗日抹杀」只写到当场结果。</blockquote>
+<article><div class="meta"><b><strong>墟空梵星篇</strong></b> 五人从虚空域归来约四年后（文中「四年前就回来了」）</div><div>墟空在卡俄斯之后并没有彻底消失：梅斯菲特把米努从虚空域捞出来时「多抓了点东西」，把他一并复活成人类，丢在异宇宙工地搬砖。他遇到电影系学生梵星，帮她改剧本、画分镜，作品拿到同谐影视节大奖，两人到千星城领奖。颁奖礼上五人认出他，和真打响指暂停时间，六人在走廊里对话。他问「现在我算什么」，拒绝被同情，也拒绝再当敌人，最后选择「死刑缓期执行」——留在千星城，被小惠盯着。之后他与梵星合租七环，靠写言情剧本谋生，还清房租。结尾他对梵星说「我在等群星」。</div><div class="outcome">墟空从「被指派的热寂角色」变成千星城的普通居民，与魔王乐队达成「被盯着但活着」的停战；<strong>「群星」第一次被写成他的等待目标</strong>，成为终末之后的新引线。</div></article>
+<blockquote>
+<p>这一篇同时补掉了一个正文没写的过程：卡俄斯篇里墟空看似被暗日抹杀，实际是被梅斯菲特顺手捞回、复活成凡人。终末十七表里「墟空被暗日抹杀」只写到当场结果。</p>
+</blockquote>
 </section>
-<section id="五-第一因决战-终末二十九-内部四幕">
-<h2><span class="sec-no">五</span>、第一因决战（终末二十九）内部四幕</h2>
+<section>
+<h2 id="五-第一因决战-终末二十九-内部四幕">五、第一因决战（终末二十九）内部四幕</h2>
 <p>这一章已在 4.4 表中占一行；这里只拆它一场战役的因果，不另立时间。</p>
-<div class="table-wrap"><table>
-<thead><tr><th>幕</th><th>事件</th><th>推进</th></tr></thead><tbody>
-<tr class="tl-row"><td data-label="幕">一·饵</td><td data-label="事件">梅普核心式「失窃」，偷者是剑中没从「无」里挤出来的「弃子」；原初之梦剑要路过杀死本体、放它们出去</td><td data-label="推进">把「盗窃」变成钓弃子的局；路过识破它们只是等她累到想死</td></tr>
-<tr class="tl-row"><td data-label="幕">二·翻</td><td data-label="事件">本体夺走梅普，翻转世界、全拓展「我的诞生」，把环宇宙抹回诞生前，与我、创生机在假宇宙中被抹掉</td><td data-label="推进">表面：环宇宙毁灭；实际：梅斯菲特用本体规则造的假宇宙，真环宇宙完好</td></tr>
-<tr class="tl-row"><td data-label="幕">三·破</td><td data-label="事件">五人单体皆达原初＋虚空域级，小惠赤手夺刃、把本体打服；圣池边原初不挡路过的剑</td><td data-label="推进">力量从「原初」交到「路过」；弃子被封入手环</td></tr>
-<tr class="tl-row"><td data-label="幕">四·收</td><td data-label="事件">原初：「你是真正的我」，化光尘；路过抱两把剑说「先去吃个早饭吧」</td><td data-label="推进">第一因有答案：诞生就是竞争；环宇宙全员存活</td></tr>
-</tbody></table></div>
+<article><div class="meta"><b>一·饵</b> </div><div>梅普核心式「失窃」，偷者是剑中没从「无」里挤出来的「弃子」；原初之梦剑要路过杀死本体、放它们出去</div><div class="outcome">把「盗窃」变成钓弃子的局；路过识破它们只是等她累到想死</div></article>
+<article><div class="meta"><b>二·翻</b> </div><div>本体夺走梅普，翻转世界、全拓展「我的诞生」，把环宇宙抹回诞生前，与我、创生机在假宇宙中被抹掉</div><div class="outcome">表面：环宇宙毁灭；实际：梅斯菲特用本体规则造的假宇宙，真环宇宙完好</div></article>
+<article><div class="meta"><b>三·破</b> </div><div>五人单体皆达原初＋虚空域级，小惠赤手夺刃、把本体打服；圣池边原初不挡路过的剑</div><div class="outcome">力量从「原初」交到「路过」；弃子被封入手环</div></article>
+<article><div class="meta"><b>四·收</b> </div><div>原初：「你是真正的我」，化光尘；路过抱两把剑说「先去吃个早饭吧」</div><div class="outcome">第一因有答案：诞生就是竞争；环宇宙全员存活</div></article>
 </section>
-<section id="六-拟态系列-第一因决战之后-正传第四部">
-<h2><span class="sec-no">六</span>、拟态系列：第一因决战之后（正传第四部）</h2>
-<blockquote>拟态系列分<strong>主线（带编号）</strong>与<strong>日常篇（无编号）</strong>。主线只写<strong>弥之城战役</strong>与<strong>魔王乐队行动</strong>；其余宇宙走日常篇，不推进主线。真热寂在<strong>第二部分</strong>才正式登场，第一部分只作远景。</blockquote>
+<section>
+<h2 id="六-拟态系列-第一因决战之后-正传第四部">六、拟态系列：第一因决战之后（正传第四部）</h2>
+<p><strong>从《秩序篇》接着读</strong>　弥城首战后，四十个主神带着印记回到各自的宇宙。可谁来管和明天还有没有饭吃，是两件事。追查造物的力量去了哪里，把五人一路带到四十四扇门前。到《造与篇》，轮到终焉自己想造一个世界。</p>
+<blockquote>
+<p>主线按篇内顺序记录，含结局。日常篇见 6.12，独立世界见 6.13。前几篇保留人物当时的判断，后来的证词和推翻之处另记。</p>
+</blockquote>
+</section>
+<section>
 <h3 id="6-1-拟态一-弥之城-主线">6.1 拟态一《弥之城》（主线）</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>篇章</th><th>故事内时间</th><th>事件内容</th><th>世界推进（前 → 后）</th></tr></thead><tbody>
-<tr class="tl-row"><td data-label="篇章"><strong>一～五 太顺了／欣欣向荣</strong></td><td data-label="故事内时间">第一因决战后；章内数日</td><td data-label="事件内容">控制塔的早晨、六环的午饭；全会之后全城幸福度一路走高。小梅最早觉得「太顺了」，夜里全队确认这种顺不对劲。</td><td data-label="世界推进（前 → 后）">旧危机结束后的「好日子」成为常态；读者与五人同时起疑。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>三～四 不跳的数字／饱和</strong></td><td data-label="故事内时间">同上</td><td data-label="事件内容">小梅盯着一组不跳的数字：宇宙数目固定，不再有新宇宙；她的解析版之力与路过的真原初之力都造不出新宇宙，物质总量封顶。</td><td data-label="世界推进（前 → 后）">危机换了性质：不是谁来打，是<strong>没有新的了</strong>——真热寂的第一种表现「饱和」。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>七 暴论</strong></td><td data-label="故事内时间">发现饱和之后</td><td data-label="事件内容">小梅推演：物质种类停止增长 → 不再产生新的「想要」→ 愿望趋同、收敛到少数几样；幸福度升高是「愿望变少」的假象。</td><td data-label="世界推进（前 → 后）">「欣欣向荣」被解释成愿望的缩减，全城的好心情第一次有了阴影。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>八 尖刀上的奶酪</strong></td><td data-label="故事内时间">同上</td><td data-label="事件内容">小梅把当下定性为回光返照：总量不变、文明仍在消耗，好日子是动用最后库存。</td><td data-label="世界推进（前 → 后）">崩溃从「会不会」变成「什么时候」。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>九 红色的早晨</strong></td><td data-label="故事内时间">次日</td><td data-label="事件内容">环宇宙贸易体系崩盘、千星城交易所连续熔断、基金会资金冻结；小梅定性为挤兑——所有人同时把手里的东西换成更实在的东西，可已经没有更实在的东西。</td><td data-label="世界推进（前 → 后）">经济危机坐实；联盟与基金会的信用开始失效。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>十～十一 看不到的东西／首富</strong></td><td data-label="故事内时间">危机爆发后</td><td data-label="事件内容">确认真热寂没有世纪轮回式「重生一个宇宙」的备份；基金会账面只够撑十一天，爱丽丝全部身家只够彼之界四座城三天口粮，外面还有两千多个宇宙。</td><td data-label="世界推进（前 → 后）">「首富」成了笑话；旧秩序证明自己救不了人。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>十二 闭幕式</strong></td><td data-label="故事内时间">同上</td><td data-label="事件内容">普瑞赛斯算三遍，确认所有物质最终回归一个点：真热寂＝奇点回归，第四十六世纪正好是末节；「开关」是否存在仍未知。</td><td data-label="世界推进（前 → 后）">终局被算清；开关留作中后期伏笔。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>十三～十四 放出来／四十二个</strong></td><td data-label="故事内时间">断供前后</td><td data-label="事件内容">五人在弥之城打开封印，把剑中四十二个弃子放出来——这是当下唯一不让人饿死的选择。弃子如鬼魂四散、附身路人，能造出米饭、食物、药、医疗设备。</td><td data-label="世界推进（前 → 后）"><strong>弃子成为唯一的新物质来源</strong>；人群转而朝拜弃子，魔王乐队被踹到路边。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>十五～十八 弥之城／四十三个</strong></td><td data-label="故事内时间">放出后数日</td><td data-label="事件内容">弃子先造出第一个新宇宙（含弥之城），随后各造一个，总数 2611；每个宇宙有一座中心城邦，弥之城无主，成为谁都想抢的共管中心。旧秩序人口按信仰迁徙，联盟与基金会失效。</td><td data-label="世界推进（前 → 后）">新秩序<strong>一夜建成</strong>；五人不是被打败，是被遗忘。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>十九～二十 不走／一袋米</strong></td><td data-label="故事内时间">新秩序建立后</td><td data-label="事件内容">公国、赛丽艾、007 众人各自迁走；五人决定不搬家。和真提议去弥之城偷食物给两个妹妹，路过每天用空间权柄去偷一袋米。</td><td data-label="世界推进（前 → 后）">新秩序的第一道裂缝不是战争，是<strong>有人不肯搬</strong>。</td></tr>
-</tbody></table></div>
+<p><a href="../正文/05-拟态系列/主线/弥之城%28拟态一%29.md">阅读正文</a></p>
+<article><div class="meta"><b><strong>一～五 太顺了／欣欣向荣</strong></b> 第一因决战后；章内数日</div><div>控制塔的早晨、六环的午饭；全会之后全城幸福度一路走高。小梅最早觉得「太顺了」，夜里全队确认这种顺不对劲。</div><div class="outcome">旧危机结束后的「好日子」成为常态；读者与五人同时起疑。</div></article>
+<article><div class="meta"><b><strong>三～四 不跳的数字／饱和</strong></b> 同上</div><div>小梅盯着一组不跳的数字：宇宙数目固定，不再有新宇宙；她的解析版之力与路过的真原初之力都造不出新宇宙，物质总量封顶。</div><div class="outcome">危机换了性质：不是谁来打，是<strong>没有新的了</strong>——真热寂的第一种表现「饱和」。</div></article>
+<article><div class="meta"><b><strong>七 暴论</strong></b> 发现饱和之后</div><div>小梅推演：物质种类停止增长 → 不再产生新的「想要」→ 愿望趋同、收敛到少数几样；幸福度升高是「愿望变少」的假象。</div><div class="outcome">「欣欣向荣」被解释成愿望的缩减，全城的好心情第一次有了阴影。</div></article>
+<article><div class="meta"><b><strong>八 尖刀上的奶酪</strong></b> 同上</div><div>小梅把当下定性为回光返照：总量不变、文明仍在消耗，好日子是动用最后库存。</div><div class="outcome">崩溃从「会不会」变成「什么时候」。</div></article>
+<article><div class="meta"><b><strong>九 红色的早晨</strong></b> 次日</div><div>环宇宙贸易体系崩盘、千星城交易所连续熔断、基金会资金冻结；小梅定性为挤兑——所有人同时把手里的东西换成更实在的东西，可已经没有更实在的东西。</div><div class="outcome">经济危机坐实；联盟与基金会的信用开始失效。</div></article>
+<article><div class="meta"><b><strong>十～十一 看不到的东西／首富</strong></b> 危机爆发后</div><div>确认真热寂没有世纪轮回式「重生一个宇宙」的备份；基金会账面只够撑十一天，爱丽丝全部身家只够彼之界四座城三天口粮，外面还有两千多个宇宙。</div><div class="outcome">「首富」成了笑话；旧秩序证明自己救不了人。</div></article>
+<article><div class="meta"><b><strong>十二 闭幕式</strong></b> 同上</div><div>普瑞赛斯算三遍，确认所有物质最终回归一个点：真热寂＝奇点回归，第四十六世纪正好是末节；「开关」是否存在仍未知。</div><div class="outcome">终局被算清；开关留作中后期伏笔。</div></article>
+<article><div class="meta"><b><strong>十三～十四 放出来／四十二个</strong></b> 断供前后</div><div>五人在弥之城打开封印，把剑中四十二个弃子放出来——这是当下唯一不让人饿死的选择。弃子如鬼魂四散、附身路人，能造出米饭、食物、药、医疗设备。</div><div class="outcome"><strong>弃子成为唯一的新物质来源</strong>；人群转而朝拜弃子，魔王乐队被踹到路边。</div></article>
+<article><div class="meta"><b><strong>十五～十八 弥之城／四十三个</strong></b> 放出后数日</div><div>弃子先造出第一个新宇宙（含弥之城），随后各造一个，总数 2611；每个宇宙有一座中心城邦，弥之城无主，成为谁都想抢的共管中心。旧秩序人口按信仰迁徙，联盟与基金会失效。</div><div class="outcome">新秩序<strong>一夜建成</strong>；五人不是被打败，是被遗忘。</div></article>
+<article><div class="meta"><b><strong>十九～二十 不走／一袋米</strong></b> 新秩序建立后</div><div>公国、赛丽艾、007 众人各自迁走；五人决定不搬家。和真提议去弥之城偷食物给两个妹妹，路过每天用空间权柄去偷一袋米。</div><div class="outcome">新秩序的第一道裂缝不是战争，是<strong>有人不肯搬</strong>。</div></article>
+</section>
+<section>
 <h3 id="6-2-拟态二-秩序篇-主线">6.2 拟态二《秩序篇》（主线）</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>篇章</th><th>故事内时间</th><th>事件内容</th><th>世界推进（前 → 后）</th></tr></thead><tbody>
-<tr class="tl-row"><td data-label="篇章"><strong>一～三 各自／旧时代的残党／专业大盗</strong></td><td data-label="故事内时间">弥之城之后</td><td data-label="事件内容">四十二弃子各立一派、各经营一个宇宙，闭门复制「神圣规划」；旧秩序的人以各种身份混进新秩序。</td><td data-label="世界推进（前 → 后）">四十二套「改良版环宇宙」分头实验；除秩序宇宙外，无人来管。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>四～七 秩序信仰测试／面试／新名字</strong></td><td data-label="故事内时间">魔王乐队进入秩序宇宙</td><td data-label="事件内容">新秩序以信仰测试、面试、改名发放身份，不合格者被分流。</td><td data-label="世界推进（前 → 后）">身份变成可考核、可发放的东西；旧秩序的「人」被重新编号。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>八 再教育区</strong></td><td data-label="故事内时间">同期</td><td data-label="事件内容">出关通道经过再教育区，玻璃墙后 39% 的人在接受再教育；小惠说「这比终末还吓人」。</td><td data-label="世界推进（前 → 后）">新秩序的代价第一次具体到人。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>九 秩序分</strong></td><td data-label="故事内时间">同期</td><td data-label="事件内容">分数阶梯：0 驱逐、50 边缘城市、100 边缘星内环、500 中层宇宙、1000 秩序城外围；核心区不公布分数线。</td><td data-label="世界推进（前 → 后）">分层被写成算术；上升通道变成分数。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>十一～十三 最大的大爷／哲学的胎儿／M-07</strong></td><td data-label="故事内时间">小梅改写分数之后</td><td data-label="事件内容">小梅给自己写了两千五百分，成为「秩序宇宙最大的大爷」，拿到全境通行与核心区房产；弃子主神「哲学的胎儿」寄身白袍男士，发现 2500 分后不追查、不动手，认为「他们改的是影子，改不动太阳」。</td><td data-label="世界推进（前 → 后）">魔王乐队从外来者变成体制内的最高分；弃子主神选择旁观。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>十四～十七 挟天子／真正的挟天子</strong></td><td data-label="故事内时间">同上</td><td data-label="事件内容">五人挟持秩序宇宙的弃子「故旧」，以它为人质接管运行；小梅判定真正的挟天子不是抓神，是<strong>让神变成基础设施</strong>。</td><td data-label="世界推进（前 → 后）">秩序宇宙换了主人；其他四十一弃子不在乎。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>十八 输入环，输出环</strong></td><td data-label="故事内时间">接管后</td><td data-label="事件内容">小梅把弃子关进输入环、由输出环出物质：米饭、面包、药、建材；转换机可长期运行。</td><td data-label="世界推进（前 → 后）">弃子利用化完成，拟态物质理论从解释变成工程。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>十九～二十 新秩序的第一天／类千星城</strong></td><td data-label="故事内时间">改革当日</td><td data-label="事件内容">再教育区改再学习区，课程公开、允许申诉、拆铁栏杆装窗；秩序宇宙朝「更好的环宇宙」演化，成为类千星城。</td><td data-label="世界推进（前 → 后）">秩序可以吃人，也可以被改写。</td></tr>
-<tr class="tl-row"><td data-label="篇章"><strong>二十一 原初的终点</strong></td><td data-label="故事内时间">数日后</td><td data-label="事件内容">路过背着陈阿婆的酱菜上塔顶，喊小梅「神」，被纠正为「军师」；小梅让她去再学习区看孩子——「原初的终点，是幼儿园老师。」和真说「那挺好的」，小梅说「也行」。</td><td data-label="世界推进（前 → 后）">路过从「我该去哪里」落到一份工作；五人成为新秩序的经营者。</td></tr>
-</tbody></table></div>
-<h3 id="6-3-日常篇-无编号-不推进主线">6.3 日常篇（无编号，不推进主线）</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>篇名</th><th>故事内时间</th><th>事件内容</th><th>位置</th></tr></thead><tbody>
-<tr class="tl-row"><td data-label="篇名"><strong>科技宇宙篇</strong>（妹妹系列）</td><td data-label="故事内时间">秩序宇宙安定之后</td><td data-label="事件内容">创生机发现邵元不见了，追到科技宇宙；塔顶直面弃子「谬误的智子·质询」。创生机不会物质编辑，靠虚式悠星与不按题目回答的「布丁」逻辑破局；邵元自学物质编辑，拆掉全城义体机兵，把父母迁到秩序宇宙。</td><td data-label="位置"><strong>日常篇，不占主线编号</strong>；主题「傻瓜克高手」。</td></tr>
-<tr class="tl-row"><td data-label="篇名"><strong>胜者篇</strong>（路过）</td><td data-label="故事内时间">同期</td><td data-label="事件内容">普瑞赛斯与普瑞拉斯在虚空域入口被抓；路过独自经力量宇宙找到蛮牛，问出欢愉／诡计；在乐园打赢哈语，被不语拖进赌局，输两把后被换上铃铛裙、挂上「新来的」木牌；用理之权柄破幻境、亮出两把剑，逼不语放人。回秩序城后把这段烂在肚子里。</td><td data-label="位置"><strong>日常篇，不占主线编号</strong>；主题「怕」。</td></tr>
-</tbody></table></div>
-<h3 id="6-4-未写-拟态三">6.4 未写：拟态三</h3>
-<ul><li><strong>第一次弥之城战争</strong>：魔王乐队实际占领秩序宇宙后，四十一弃子不能再当无事发生；弥之城是无主门户，谁控制它谁控制 43 界交通。这是<strong>新秩序内部的分赃战</strong>，不是旧秩序反攻。标题与开篇待作者。</li></ul>
+<p><a href="../正文/05-拟态系列/主线/秩序篇%28拟态二%29.md">阅读正文</a></p>
+<article><div class="meta"><b><strong>一～三 各自／旧时代的残党／专业大盗</strong></b> 弥之城之后</div><div>四十二弃子各立一派、各经营一个宇宙，闭门复制「神圣规划」；旧秩序的人以各种身份混进新秩序。</div><div class="outcome">四十二套「改良版环宇宙」分头实验；除秩序宇宙外，无人来管。</div></article>
+<article><div class="meta"><b><strong>四～七 秩序信仰测试／面试／新名字</strong></b> 魔王乐队进入秩序宇宙</div><div>新秩序以信仰测试、面试、改名发放身份，不合格者被分流。</div><div class="outcome">身份变成可考核、可发放的东西；旧秩序的「人」被重新编号。</div></article>
+<article><div class="meta"><b><strong>八 再教育区</strong></b> 同期</div><div>出关通道经过再教育区，玻璃墙后 39% 的人在接受再教育；小惠说「这比终末还吓人」。</div><div class="outcome">新秩序的代价第一次具体到人。</div></article>
+<article><div class="meta"><b><strong>九 秩序分</strong></b> 同期</div><div>分数阶梯：0 驱逐、50 边缘城市、100 边缘星内环、500 中层宇宙、1000 秩序城外围；核心区不公布分数线。</div><div class="outcome">分层被写成算术；上升通道变成分数。</div></article>
+<article><div class="meta"><b><strong>十一～十三 最大的大爷／哲学的胎儿／M-07</strong></b> 小梅改写分数之后</div><div>小梅给自己写了两千五百分，成为「秩序宇宙最大的大爷」，拿到全境通行与核心区房产；弃子主神「哲学的胎儿」寄身白袍男士，发现 2500 分后不追查、不动手，认为「他们改的是影子，改不动太阳」。</div><div class="outcome">魔王乐队从外来者变成体制内的最高分；弃子主神选择旁观。</div></article>
+<article><div class="meta"><b><strong>十四～十七 挟天子／真正的挟天子</strong></b> 同上</div><div>五人挟持秩序宇宙的弃子「故旧」，以它为人质接管运行；小梅判定真正的挟天子不是抓神，是<strong>让神变成基础设施</strong>。</div><div class="outcome">秩序宇宙换了主人；其他四十一弃子不在乎。</div></article>
+<article><div class="meta"><b><strong>十八 输入环，输出环</strong></b> 接管后</div><div>小梅把弃子关进输入环、由输出环出物质：米饭、面包、药、建材；转换机可长期运行。</div><div class="outcome">弃子利用化完成，拟态物质理论从解释变成工程。</div></article>
+<article><div class="meta"><b><strong>十九～二十 新秩序的第一天／类千星城</strong></b> 改革当日</div><div>再教育区改再学习区，课程公开、允许申诉、拆铁栏杆装窗；秩序宇宙朝「更好的环宇宙」演化，成为类千星城。</div><div class="outcome">秩序可以吃人，也可以被改写。</div></article>
+<article><div class="meta"><b><strong>二十一 原初的终点</strong></b> 数日后</div><div>路过背着陈阿婆的酱菜上塔顶，喊小梅「神」，被纠正为「军师」；小梅让她去再学习区看孩子——「原初的终点，是幼儿园老师。」和真说「那挺好的」，小梅说「也行」。</div><div class="outcome">路过从「我该去哪里」落到一份工作；五人成为新秩序的经营者。</div></article>
 </section>
-<section id="七-术语状态表">
-<h2><span class="sec-no">七</span>、术语状态表</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>术语</th><th>状态</th><th>说明</th></tr></thead><tbody>
-<tr class="tl-row"><td data-label="术语"><strong>三原初境界</strong></td><td data-label="状态"><span class="tag src">原文</span></td><td data-label="说明">花之界、理想之国、天堂</td></tr>
-<tr class="tl-row"><td data-label="术语"><strong>超天才计划</strong></td><td data-label="状态"><span class="tag src">原文</span></td><td data-label="说明">第一世纪，组织制造普瑞拉斯</td></tr>
-<tr class="tl-row"><td data-label="术语"><strong>神圣规划 / 五罪人</strong></td><td data-label="状态"><span class="tag src">原文</span>，「五罪人计划」是概括名</td><td data-label="说明">原初分权柄、收集答案</td></tr>
-<tr class="tl-row"><td data-label="术语"><strong>群星计划</strong></td><td data-label="状态"><span class="tag src author">原文/作者口径</span></td><td data-label="说明">原初切走六岁小梅的一部分，培养成「群星」；她的答案是「全员量子态」</td></tr>
-<tr class="tl-row"><td data-label="术语"><strong>墟空计划</strong></td><td data-label="状态">[作者口径 2026-11-20]</td><td data-label="说明"><strong>原初通过群星操控虚空域，在第三部分做的事</strong>；群星是执行者/钥匙；墟空是原初计划里的造物，被指派扮演「热寂」，不是真热寂</td></tr>
-</tbody></table></div>
+<section>
+<h3 id="6-3-拟态三-弥城首战">6.3 拟态三《弥城首战》</h3>
+<p><a href="../正文/05-拟态系列/主线/弥城首战%28拟态三%29.md">阅读正文</a></p>
+<article><div class="meta"><b><strong>一～九 三派</strong></b> 放出弃子将近一年</div><div>秩序城靠输出环吃上了饭。五人把目光转向各派都能进出的弥之城，要让分散在各自宇宙的主神同时现身。</div><div class="outcome">弥之城无主，恰好能把各方引到同一个广场。</div></article>
+<article><div class="meta"><b><strong>十～十五 熄灯与印记</strong></b> 弥之城陷入黑暗</div><div>太阳真的被打掉了。恐惧把四十个弃子赶进广场，混战中五人收网，给主神逐一盖上印记。</div><div class="outcome">主神仍各自回去治理，手上却多了一份必须照办的改革文件。</div></article>
+<article><div class="meta"><b><strong>十六～十七 两个特例</strong></b> 战后</div><div>小梅放故旧出环，让他专心造物，哲问管规矩，爱丽丝管人。诡计宇宙的不语主动答应照办，却没盖印。</div><div class="outcome">弥之城名义上依然无主。五人拿回了管理权，宇宙能否再生仍无答案。</div></article>
 </section>
-<section id="八-待确认清单">
-<h2><span class="sec-no">八</span>、待确认清单</h2>
+<section>
+<h3 id="6-4-拟态四-永夜之帷">6.4 拟态四《永夜之帷》</h3>
+<p><a href="../正文/05-拟态系列/主线/永夜之帷%28拟态四%29.md">阅读正文</a></p>
+<article><div class="meta"><b><strong>一～六 天没亮</strong></b> 首战后，第二部分开场</div><div>天一直不亮。人造太阳也要靠弃子供能，照明和造饭开始争同一份存量。</div><div class="outcome">每多点一盏灯，能撑的日子就少一点。</div></article>
+<article><div class="meta"><b><strong>七～十三 热寂坟场</strong></b> 寻找光源时</div><div>五人循着墓志铭找到小木屋，从摩伊赖那里追到夜神尼克斯。</div><div class="outcome">有了能让白昼回来的办法，先引夜现身。</div></article>
+<article><div class="meta"><b><strong>十四～二十 夜的镇魂曲</strong></b> 点灯之后</div><div>和真锁时间，爱丽丝锁空间。小惠扛住十三波黑暗，哲问算准间隙，爱丽丝带着天光唱到尼克斯睡去。</div><div class="outcome">光回来了，人造太阳可以停了。弃子仍会耗尽，下一站是神山。</div></article>
+</section>
+<section>
+<h3 id="6-5-拟态五-物种之火">6.5 拟态五《物种之火》</h3>
+<p><a href="../正文/05-拟态系列/主线/物种之火%28拟态五%29.md">阅读正文</a></p>
+<article><div class="meta"><b><strong>一～十四 伊甸园</strong></b> 白昼恢复后</div><div>造物将尽的消息传开。五人登上神山，在伊甸园遇见埃太尔与赫墨拉。两位当年的败者问，凭什么要替胜者的造物去死？</div><div class="outcome">即使找到会造物的人，五人也得先给他们一个出手的理由。</div></article>
+<article><div class="meta"><b><strong>十五～二十 山脚</strong></b> 西西弗斯的试题前</div><div>爱丽丝用天光推石头。她让石头停住过，哪怕只停那一下，也足够回答原初留下的难题。</div><div class="outcome">两位败者愿意再点一次火。</div></article>
+<article><div class="meta"><b><strong>二十一～二十二 接入系统</strong></b> 下山前后</div><div>供给系统接上伊甸园，可以持续造出新的物质。</div><div class="outcome">环宇宙争取到几百年。总量饱和依旧，原初之力还没找回。</div></article>
+</section>
+<section>
+<h3 id="6-6-拟态六-厄瑞玻斯">6.6 拟态六《厄瑞玻斯》</h3>
+<p><a href="../正文/05-拟态系列/主线/厄瑞玻斯%28拟态六%29.md">阅读正文</a></p>
+<article><div class="meta"><b><strong>一～十三 看不见</strong></b> 又过了两三年</div><div>小梅始终查不到原初之力的下落。五人再入虚空域，摩伊赖解释虚无众神接触现实太久，自己也会长出「有」。</div><div class="outcome">旁观者能看见的东西有边界，必须拼合几位证人的记忆。</div></article>
+<article><div class="meta"><b><strong>十四～三十一 裂缝</strong></b> 穿过黑沼泽后</div><div>厄瑞玻斯回忆，胜负揭晓的那天，交界处开过许多道门。祂当时只顾进食，没看清另一头。</div><div class="outcome">当年诞生的现实可能不止一个。</div></article>
+<article><div class="meta"><b><strong>三十二～三十八 把门人</strong></b> 返航途中</div><div>塔尔塔罗斯说裂缝有四十多道。小梅把四十二弃子、埃太尔、赫墨拉和原初放在一起，数出四十五位候选。</div><div class="outcome"><strong>小梅的猜想</strong>是原初之力被带去了另一重现实。要追它，就得先找到门。</div></article>
+</section>
+<section>
+<h3 id="6-7-拟态七-厄洛斯">6.7 拟态七《厄洛斯》</h3>
+<p><a href="../正文/05-拟态系列/主线/厄洛斯%28拟态七%29.md">阅读正文</a></p>
+<article><div class="meta"><b><strong>一～十六 叩问计划</strong></b> 寻门期间</div><div>五人追查厄洛斯的行踪，来到塔尔塔罗斯的崖顶，准备向虚无众神叩问。</div><div class="outcome">要弄清现实的来历，还得把尼克斯叫醒。</div></article>
+<article><div class="meta"><b><strong>十七～二十五 四十四个</strong></b> 永夜祭坛重逢后</div><div>厄洛斯给了路过「无」的力量，她终于能站在虚空域。厄洛斯也带回另一边的消息。剑里放出来的是替身，真正的四十四位败者各有自己的现实。原初给了他们再争一次的机会。</div><div class="outcome"><strong>四十二个供养众人的弃子</strong>与<strong>四十四位竞争者</strong>不能混算。完整的原初之力流向了别处。</div></article>
+<article><div class="meta"><b><strong>二十六～二十八 等</strong></b> 第二部分收尾</div><div>再次争夺原初之位时，通往各重现实的门才会打开。小梅决定等，路过也决定这一次留下。</div><div class="outcome">第二次原初诞生之战成了追查失物的机会。</div></article>
+</section>
+<section>
+<h3 id="6-8-拟态八-多元宇宙">6.8 拟态八《多元宇宙》</h3>
+<p><a href="../正文/05-拟态系列/主线/多元宇宙%28拟态八%29.md">阅读正文</a></p>
+<article><div class="meta"><b><strong>一～七 镜子里的人</strong></b> 第一扇门打开</div><div>五人第一次跨出去。镜子里有人做饭、晾衣、喊孩子回家，双方看得见彼此，却进不去对方的生活。</div><div class="outcome">「拟态现实」有了具体的样子。门只开了一扇，战争还不能开始。</div></article>
+<article><div class="meta"><b><strong>八～十二 战争之镜</strong></b> 在镜世界等候时</div><div>欧菲特认出了原初的气息。对他来说，被留下的现实是一座监牢。线索指向黎曼差、高斯顿和霍夫曼。</div><div class="outcome">小梅先去找最擅长计算、也最可能不留痕迹的那一位。</div></article>
+</section>
+<section>
+<h3 id="6-9-拟态九-黎曼差篇">6.9 拟态九《黎曼差篇》</h3>
+<p><a href="../正文/05-拟态系列/主线/黎曼差篇%28拟态九%29.md">阅读正文</a></p>
+<article><div class="meta"><b><strong>一～八 最棒的系数</strong></b> 界门尚未开齐</div><div>在楼房由矩阵搭成、桥梁由函数铺成的现实里，黎曼差请来客答题。路过答「四十二」，算式认了这个答案。</div><div class="outcome">对路过来说，这个数背后有四十二座城和她欠下的账。</div></article>
+<article><div class="meta"><b><strong>九～十二 通解</strong></b> 同一场试题</div><div>小梅用程序轮转创生改动出题规则。黎曼差承认自己算不出原初之力的下落。</div><div class="outcome">小梅暂时排除黎曼差。真正拿走力量的人，可能还没进门。</div></article>
+</section>
+<section>
+<h3 id="6-10-拟态十-始末篇">6.10 拟态十《始末篇》</h3>
+<p><a href="../正文/05-拟态系列/主线/始末篇%28拟态十%29.md">阅读正文</a></p>
+<article><div class="meta"><b><strong>一～十二 四十四扇门</strong></b> 界门齐开</div><div>候选者齐聚。叙事转入和真的旧记录，从勇者之路翻到白洞隧冰里醒来的爱丽丝，再到时间囚笼里的小梅。</div><div class="outcome">追查原初之力的线索，落到了和真一路写下的便签里。</div></article>
+<article><div class="meta"><b><strong>十三～十七 少了七页</strong></b> 法修克斯收回天光时</div><div>和真的便签本少了七页。五人一直用着的无主天光，是凭那七页借来的光。</div><div class="outcome">真热寂<strong>法修克斯</strong>现身。拿走原初之力、收回天光的都是祂。</div></article>
+<article><div class="meta"><b><strong>十八～二十一 始末解析器</strong></b> 法涅斯赶到后</div><div>小梅把第一笔记录叫作「始」，把此刻叫作「末」。程序轮转创生与程序轮转虚空再次结合，五人用各自积累的东西撑起新的形态。</div><div class="outcome">法修克斯同时维持原初之力、无主天光与虚无，三者交汇的核成了突破口。</div></article>
+<article><div class="meta"><b><strong>二十二～二十七 两极</strong></b> 第三部分收尾</div><div>小梅剥出原初之力，还给路过。路过以法涅斯的姿态走进缺口，让两极中和。太阳升起，物质重新运转。</div><div class="outcome">千星城可以回去了，路过却没和大家一起回来。她的后续见《回归篇》和《荣光归于天渊》。</div></article>
+</section>
+<section>
+<h3 id="6-11-拟态十一-造与篇">6.11 拟态十一《造与篇》</h3>
+<p><a href="../正文/05-拟态系列/主线/造与篇%28拟态十一%29.md">阅读正文</a></p>
+<article><div class="meta"><b><strong>一～五 七页的另一面</strong></b> 第四部分开场</div><div>兜帽老者阿图姆来到祭坛。那七页是在堕入虚无之后仍能留下的记录，法修克斯把它们给他看过。</div><div class="outcome">终焉也想创造。两人要找出用「无」造一个世界的方法。</div></article>
+<article><div class="meta"><b><strong>六～十二 无造之域</strong></b> 阿图姆再次来访时</div><div>五人被引入无造之域·一，在罪城接到一道难题，要让混乱本身构成统治。</div><div class="outcome">域内过了好几天，外面只过去一瞬。五人解题的过程也在替设局者验证造世的条件。</div></article>
+<article><div class="meta"><b><strong>十三～二十八 初源</strong></b> 罪城内</div><div>从旧货市场、玫瑰组到中心酒店，五人卷进城内各方的争夺。阿图姆和艾丽米歇启动提取，天空裂开。</div><div class="outcome">第一份世界初源已经到手，接着提取下一份的计划被打断。</div></article>
+<article><div class="meta"><b><strong>二十九～三十一 信标</strong></b> 回到千星城的瞬间</div><div>法涅斯用时间权柄发现缺失，循着小梅事先留下的信标找来。六人去祭坛查验，七层封印还在，笼里的黑球也还在。</div><div class="outcome">小梅怀疑法修克斯参与了此事，却看不到祂离开牢笼的证据。</div></article>
+<article><div class="meta"><b><strong>三十二～三十三 人间</strong></b> 六人离开祭坛后</div><div>虚无之力裹着无主天光，在笼外凝成能走动的法修克斯。祂答应帮阿图姆绕开正面交锋，两人先去人间吃了碗面。</div><div class="outcome"><strong>还差两份初源。</strong> 黑球仍在笼内，街上却多了一个想在人间多待一会儿的终焉。接日常《幻造篇》。</div></article>
+</section>
+<section>
+<h3 id="6-12-日常篇与路过的归途">6.12 日常篇与路过的归途</h3>
+<article><div class="meta"><b><strong><a href="../正文/07-流浪骑士系列/00-目录.md">流浪骑士早期篇目</a></strong></b> 路过取名之后，具体间隔待定</div><div>《思晓篇》办证件，《游荡篇》学吉他，《话路篇》去支教，《知友篇》试着交朋友。</div><div class="outcome">从当过原初到学会过日子，分篇与续篇见系列目录。</div></article>
+<article><div class="meta"><b><strong><a href="../正文/05-拟态系列/日常/妹妹系列/科技宇宙篇.md">科技宇宙篇</a></strong>（妹妹系列）</b> 秩序宇宙安定之后</div><div>创生机发现邵元不见了，追到科技宇宙；塔顶直面弃子「谬误的智子·质询」。创生机不会物质编辑，靠虚式悠星与不按题目回答的「布丁」逻辑破局；邵元自学物质编辑，拆掉全城义体机兵，把父母迁到秩序宇宙。</div><div class="outcome"><strong>日常篇，不占主线编号</strong>；主题「傻瓜克高手」。</div></article>
+<article><div class="meta"><b><strong><a href="../正文/05-拟态系列/日常/流浪骑士系列/胜者篇.md">胜者篇</a></strong>（路过）</b> 同期</div><div>普瑞赛斯与普瑞拉斯在虚空域入口被抓；路过独自经力量宇宙找到蛮牛，问出欢愉／诡计；在乐园打赢哈语，被不语拖进赌局，输两把后被换上铃铛裙、挂上「新来的」木牌；用理之权柄破幻境、亮出两把剑，逼不语放人。回秩序城后把这段烂在肚子里。</div><div class="outcome"><strong>日常篇，不占主线编号</strong>；主题「怕」。</div></article>
+<article><div class="meta"><b><strong><a href="../正文/05-拟态系列/日常/齿轮花系列/新世纪的赞歌.md">新世纪的赞歌</a>／<a href="../正文/05-拟态系列/日常/流浪骑士系列/序言篇.md">序言篇</a>／<a href="../正文/05-拟态系列/日常/哲学组系列/望留篇.md">望留篇</a></strong></b> 弥城首战后</div><div>从小梅与和真、路过、爱丽丝与哲问各自的日子看新秩序。</div><div class="outcome">《望留篇》只定了大致阶段，三篇先后未定。</div></article>
+<article><div class="meta"><b><strong><a href="../正文/05-拟态系列/日常/流浪骑士系列/描述篇.md">描述篇</a></strong></b> 物种之火后、厄瑞玻斯前</div><div>路过的故事把「描述」和「记得」连在一起。</div><div class="outcome">到《厄瑞玻斯》，五人一路受到旧识相助。</div></article>
+<article><div class="meta"><b><strong><a href="../正文/05-拟态系列/日常/齿轮花系列/空夏.md">空夏</a>／<a href="../正文/05-拟态系列/日常/妹妹系列/美食宇宙大冒险.md">美食宇宙大冒险</a></strong></b> 厄瑞玻斯后、厄洛斯前</div><div>先读齿轮花的《空夏》，再跟着两个妹妹去美食宇宙。</div><div class="outcome">两篇的相对顺序见后者篇首。</div></article>
+<article><div class="meta"><b><strong><a href="../正文/05-拟态系列/日常/流浪骑士系列/夜幕篇.md">夜幕篇</a>／<a href="../正文/05-拟态系列/日常/哲学组系列/无序篇.md">无序篇</a>／<a href="../正文/05-拟态系列/日常/齿轮花系列/稀奇古怪大冒险.md">稀奇古怪大冒险</a></strong></b> 厄洛斯后</div><div>分别跟随路过、哲学组、齿轮花。</div><div class="outcome">三篇只共享时间起点。</div></article>
+<article><div class="meta"><b><strong><a href="../正文/05-拟态系列/日常/流浪骑士系列/当世篇.md">当世篇</a>／<a href="../正文/05-拟态系列/日常/齿轮花系列/小猫合集.md">小猫合集</a></strong></b> 多元宇宙后</div><div>路过险些伤到同伴，小梅暂时封起剑。她醒来时，朋友还在，天亮还要上班。</div><div class="outcome">《小猫合集》接在《当世篇》之后。</div></article>
+<article><div class="meta"><b><strong><a href="../正文/05-拟态系列/日常/流浪骑士系列/物语篇.md">物语篇</a></strong></b> <span class="tag">待确认</span></div><div>路过去理想之国，走到方碑前。欠下的伤害还在，她仍愿意回头去帮走夜路的小姑娘。</div><div class="outcome">补读她为何一直自称流浪骑士。</div></article>
+<article><div class="meta"><b><strong><a href="../正文/05-拟态系列/日常/回归篇.md">回归篇</a></strong></b> 始末之后</div><div>星轨复通，大家搬家、复工，星河音乐馆坐满了人。</div><div class="outcome">路过的缺席在重聚时格外明显。</div></article>
+<article><div class="meta"><b><strong><a href="../正文/05-拟态系列/日常/流浪骑士系列/荣光归于天渊.md">荣光归于天渊</a></strong></b> <span class="tag">推演</span> 从《始末篇》的缺席接读，篇首时间待定</div><div>路过在天渊醒来，走过一重重刑罚。和真带着面包来接她，梅斯菲特扶着她穿过那道光。</div><div class="outcome">路过回家了。《造与篇》里赶来救人的法涅斯就是她。</div></article>
+<article><div class="meta"><b><strong><a href="../正文/05-拟态系列/日常/流浪骑士系列/苦续篇.md">苦续篇</a> → <a href="../正文/05-拟态系列/日常/流浪骑士系列/回望篇.md">回望篇</a></strong></b> 天渊归来后</div><div>路过回基金会上班，经历相亲和反复的梦。后来轮到她带新人慕容鸢，开始担心自己是不是又有了当年那份自傲。</div><div class="outcome">法涅斯提醒她，这一次她站在地上。两篇彼此相接，与拟态十一的先后未定。</div></article>
+<article><div class="meta"><b><strong><a href="../正文/05-拟态系列/日常/幻造篇.md">幻造篇</a></strong></b> 造与之后</div><div>阿图姆带法修克斯逛千星城天使街，买水、打包，一直走到街灯亮起。</div><div class="outcome">延续面摊之后的人间游记，初源进度未变。</div></article>
+<article><div class="meta"><b><strong><a href="../正文/05-拟态系列/日常/哲学组系列/求同篇.md">求同篇</a>／<a href="../正文/05-拟态系列/日常/哲学组系列/复兴篇.md">复兴篇</a>／<a href="../正文/05-拟态系列/日常/哲学组系列/方星照耀.md">方星照耀</a></strong></b> <span class="tag">待确认</span> 哲学组</div><div>从爱丽丝学小提琴读到哲问反复修改考公改革草案、两人走进基层调研。</div><div class="outcome">可独立补读，未强排进主线。</div></article>
+</section>
+<section>
+<h3 id="6-13-齿轮花-AU">6.13 齿轮花 AU</h3>
+<article><div class="meta"><b><strong><a href="../正文/05-拟态系列/日常/齿轮花系列/伴月篇.md">伴月篇</a></strong></b> 异世界 · 第 1～96 节</div><div>启程、罪恶、魔法、魔山、雪山五篇，旅程从新手村延伸至北境。</div><div class="outcome">雪精村落与冰宫之后，队伍走到神圣湖畔。</div></article>
+<article><div class="meta"><b><strong><a href="../正文/05-拟态系列/日常/齿轮花系列/伴月篇系列/06-黄金乡篇.md">黄金乡篇</a></strong></b> 伴月 · 第 97～122 节</div><div>码头镇等春，随阿楚船队出海斩掌魔，进入黄金乡，遇上尤哈巴赫的成金魔法。</div><div class="outcome">经楚尔尼走向北境高原。本篇完结，伴月系列仍在继续。</div></article>
+<article><div class="meta"><b><strong><a href="../正文/05-拟态系列/日常/齿轮花系列/重生篇.md">重生篇</a></strong></b> 重生 AU · 第 1～20 节</div><div>和真从一次疲惫的下班回家，重新走过与小梅相遇的日子。梦醒后，儿子又在屋里找袜子。</div><div class="outcome">结尾回到一家三口的早餐。</div></article>
+<article><div class="meta"><b><strong><a href="../正文/05-拟态系列/日常/齿轮花系列/学虹篇.md">学虹篇</a>／<a href="../正文/05-拟态系列/日常/齿轮花系列/腾达篇.md">腾达篇</a>／<a href="../正文/05-拟态系列/日常/齿轮花系列/异国拯救.md">异国拯救</a></strong></b> 各自独立</div><div>分别是大学、都市与赛博朋克世界的和真与小梅。</div><div class="outcome">各篇单独起读。</div></article>
+</section>
+<section>
+<h2 id="七-术语状态表">七、术语状态表</h2>
+<article><div class="meta"><b><strong>三原初境界</strong></b> <span class="tag">原文</span></div><div>花之界、理想之国、天堂</div></article>
+<article><div class="meta"><b><strong>超天才计划</strong></b> <span class="tag">原文</span></div><div>第一世纪，组织制造普瑞拉斯</div></article>
+<article><div class="meta"><b><strong>神圣规划 / 五罪人</strong></b> <span class="tag">原文</span>，「五罪人计划」是概括名</div><div>原初分权柄、收集答案</div></article>
+<article><div class="meta"><b><strong>群星计划</strong></b> <span class="tag">原文/作者口径</span></div><div>原初切走六岁小梅的一部分，培养成「群星」；她的答案是「全员量子态」</div></article>
+<article><div class="meta"><b><strong>墟空计划</strong></b> <span class="tag">作者口径 2026-11-20</span></div><div><strong>原初通过群星操控虚空域，在第三部分做的事</strong>；群星是执行者/钥匙；墟空是原初计划里的造物，被指派扮演「热寂」，不是真热寂</div></article>
+<article><div class="meta"><b><strong>真热寂</strong></b> <span class="tag">原文</span> 始末篇</div><div>法修克斯。与终末主线里扮演热寂的墟空分开。</div></article>
+<article><div class="meta"><b><strong>路过／法涅斯</strong></b> <span class="tag">原文</span> 当世篇、始末篇、造与篇</div><div>同一人的日常身份与原初之名。</div></article>
+<article><div class="meta"><b><strong>世界初源</strong></b> <span class="tag">原文</span> 造与篇</div><div>阿图姆为用「无」造世界而提取。第一份来自罪城实验，另两份未明。</div></article>
+</section>
+<section>
+<h2 id="八-待确认清单">八、待确认清单</h2>
 <p><strong>设定缺口</strong></p>
-<ul><li>[ ] 亵死所在的世纪</li><li>[ ] 「群星计划」的正式定义与启动时间</li><li>[ ] 五罪人被选中的顺序与「神圣规划」的正式名称</li><li>[ ] 46 个环宇宙各自的名称/编号</li><li>[ ] 第 1–17 世代的具体历史</li></ul>
-<p><strong>拟态系列（待作者）</strong></p>
-<ul><li>[ ] 真热寂第一次露面的形式（第二部分）</li><li>[ ] 「开关」是什么、何时触及</li><li>[ ] 拟态三《第一次弥之城战争》的标题与开篇</li><li>[ ] 四十二弃子各自的宇宙名称与规则</li></ul>
+<ul>
+<li>[ ] 亵死所在的世纪</li>
+<li>[ ] 「群星计划」的正式定义与启动时间</li>
+<li>[ ] 五罪人被选中的顺序与「神圣规划」的正式名称</li>
+<li>[ ] 46 个环宇宙各自的名称/编号</li>
+<li>[ ] 第 1–17 世代的具体历史</li>
+</ul>
+<p><strong>拟态第四部分的悬念</strong></p>
+<ul>
+<li>[ ] 剩余两份世界初源是什么，阿图姆准备如何提取？</li>
+<li>[ ] 「开关」是什么、何时触及</li>
+<li>[ ] 法修克斯的人形与祭坛内的黑球如何共存？</li>
+<li>[ ] 四十二弃子各自的宇宙名称与规则</li>
+</ul>
 <p><strong>原文自相矛盾（已按规则处理，待作者拍板）</strong></p>
-<ul><li>[ ] 边远星系清算篇：原文自述「创生后、轮转前」 vs 章号列在轮转之后</li><li>[ ] 旅途篇：开头自称「第二届后」 vs 长明灯在第二届已使用（本表按道具依赖前置）</li><li>[ ] 永生篇：自称「第二届后、创生篇前」 vs 创生机已在场、乐队已成军</li><li>[ ] 第三届季军：正文写小惠点中哲问，总结写哲问季军</li><li>[ ] 空间魔神篇：「等了整整十二年」 vs 「柳青拖住九年」</li><li>[ ] 终末二十一：决赛断更，冠军未产生，旧案真相只说到「是整个环宇宙」</li></ul>
-<p>*助手整理；有原文依据的标 <span class="tag src">原文</span>，其余标 <span class="tag infer">推演</span>/<span class="tag todo">待确认</span>。*</p>
-</section>
-  </main>
+<ul>
+<li>[ ] 边远星系清算篇：原文自述「创生后、轮转前」 vs 章号列在轮转之后</li>
+<li>[ ] 旅途篇：开头自称「第二届后」 vs 长明灯在第二届已使用（本表按道具依赖前置）</li>
+<li>[ ] 永生篇：自称「第二届后、创生篇前」 vs 创生机已在场、乐队已成军</li>
+<li>[ ] 第三届季军：正文写小惠点中哲问，总结写哲问季军</li>
+<li>[ ] 空间魔神篇：「等了整整十二年」 vs 「柳青拖住九年」</li>
+<li>[ ] 终末二十一：决赛断更，冠军未产生，旧案真相只说到「是整个环宇宙」</li>
+</ul>
+<p><em>助手整理；有原文依据的标 <span class="tag">原文</span>，其余标 <span class="tag">推演</span>/<span class="tag">待确认</span>。</em></p>
+</section></main>
 </div>
-<div class="result" id="result"></div>
+<a id="toplink" href="#top" aria-label="回到顶部">↑</a>
 <script>
-const navLinks = [...document.querySelectorAll('nav a')];
-const obs = new IntersectionObserver(es => {
-  es.forEach(e => {
-    if (e.isIntersecting) {
-      navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+const mobile = matchMedia('(max-width:900px)')
+const menu = document.querySelector('details')
+const field = document.querySelector('#query')
+const statusLine = document.querySelector('#status')
+const links = [...document.querySelectorAll('nav a')]
+const chapters = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+const resize = () => {menu.open = !mobile.matches}
+resize()
+mobile.addEventListener('change',resize)
+let active
+function track() {
+  const cutoff = mobile.matches ? 150 : 60
+  let current = links.findIndex(link => !link.hidden)
+  if (current < 0) return
+  chapters.forEach((heading,i) => {
+    if (!heading.parentElement.hidden && heading.getBoundingClientRect().top <= cutoff) current = i
+  })
+  if (active === links[current]) return
+  active?.classList.remove('on')
+  active = links[current]
+  active.classList.add('on')
+  if (menu.open) {
+    const nav = active.parentElement
+    const bounds = nav.getBoundingClientRect()
+    const row = active.getBoundingClientRect()
+    if (row.bottom > bounds.bottom || row.top < bounds.top) {
+      nav.scrollTop += row.top - bounds.top - bounds.height / 2
     }
-  });
-}, { rootMargin: '-20% 0px -70% 0px' });
-document.querySelectorAll('section[id], h3[id]').forEach(el => obs.observe(el));
+  }
+}
+menu.addEventListener('toggle', () => {
+  if (menu.open) { active?.classList.remove('on'); active = null; track() }
+})
+addEventListener('scroll', track, {passive:true})
+track()
+function filter() {
+  const term = field.value.trim().toLowerCase()
+  let count = 0
+  chapters.forEach((heading,i) => {
+    const section = heading.parentElement
+    const all = heading.textContent.toLowerCase().includes(term)
+    let found = false
+    for (const item of section.children) {
+      if (item === heading) continue
+      const match = all || item.textContent.toLowerCase().includes(term)
+      item.hidden = !match
+      if (match) found = true
+    }
+    section.hidden = links[i].hidden = !(all || found)
+    if (!section.hidden) count++
+  })
+  statusLine.textContent = term ? (count ? '找到 '+count+' 个章节' : '没有匹配内容，换个词试试') : ''
+  if (mobile.matches) menu.open = false
+  document.querySelector('.layout').scrollIntoView()
+  track()
+}
+field.addEventListener('input',filter)
+document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click',() => {
+  if (mobile.matches) menu.open = false
+  if (field.value) { field.value = ''; filter() }
+}))
 </script>
 </body>
 </html>
